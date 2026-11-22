@@ -255,22 +255,24 @@ html[dir="ltr"] .hero h1 [data-i18n="hero.titleComma"]{display:none}
 .sec-link:hover{color:var(--primary);border-color:var(--primary)}
 
 /* ========================= category banners ============================= */
-.cat-list{display:flex;flex-direction:column;gap:16px}
-/* Image-only category banner (flat, like the reference): one fixed 2:1 ratio
-   (recommended upload 1200x600) on desktop and mobile, shown as a full cover. */
+.cat-list{display:flex;flex-direction:column;gap:22px}
+/* Image-only category rectangle. One fixed 505:240 aspect ratio on desktop and
+   mobile, so one uploaded picture fills every size as a cover, with no bands. */
 .cat-banner,.cat-hero{
-  position:relative;display:block;width:100%;aspect-ratio:2/1;
-  overflow:hidden;border:0;border-radius:0;
-  background:var(--cream);box-shadow:none;
+  position:relative;display:block;width:100%;aspect-ratio:505/240;
+  overflow:hidden;border:3px solid var(--ink);border-radius:24px;
+  background:var(--cream);box-shadow:8px 8px 0 var(--shadow-ink);
+  transition:transform .18s ease,box-shadow .18s ease;
 }
+.cat-banner:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--shadow-ink)}
 .cat-media{position:relative;display:block;width:100%;height:100%;overflow:hidden}
 .cat-media::before{display:none}
 .cat-banner img,.cat-hero img{
   position:relative;display:block;width:100%;height:100%;padding:0;
   object-fit:cover;object-position:center;
-  transition:transform .5s ease;
+  transform:scale(1.05);transition:transform .5s ease;
 }
-.cat-banner:hover img,.cat-hero:hover img{transform:scale(1.03)}
+.cat-banner:hover img,.cat-hero:hover img{transform:scale(1.09)}
 .cat-banner__body{
   grid-column:2;grid-row:1;position:relative;width:auto;
   padding:16px 22px;text-align:center;
@@ -820,6 +822,7 @@ textarea.input{resize:vertical;min-height:72px}
 }
 .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .toast.bad{background:var(--primary);border-color:#fff}
+.toast.good{background:#1f9d55;color:#fff;border-color:#fff;font-size:13.5px;padding:12px 20px}
 
 /* ============================ admin gate =============================== */
 .gate{
@@ -881,7 +884,7 @@ textarea.input{resize:vertical;min-height:72px}
   .p-price{font-size:15.5px}
   .p-body{padding:11px 12px 14px}
   .p-add{width:40px;height:40px}
-  .cat-banner,.cat-hero{aspect-ratio:2/1;height:auto}
+  .cat-banner,.cat-hero{aspect-ratio:505/240;height:auto}
   .cat-banner .cat-media,.cat-hero .cat-media{position:relative;width:100%;height:100%}
   .cat-banner__body,.cat-hero__body{display:none}
   .section{padding:44px 0}
@@ -1029,19 +1032,6 @@ html[data-theme="dark"] .cat-hero{background:var(--pink)}
 .total-row span{flex-shrink:0}
 .total-row b,.checkout-line b,.checkout-line--total b{
   white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word
-}
-
-/* ===== mobile performance ===== */
-@media (max-width:900px),(pointer:coarse){
-  /* full-screen fixed film-grain + mix-blend-mode forces the whole screen to be
-     re-blended on every scroll frame: the main cause of ~15fps on phones */
-  body:not(.admin-mode)::after{display:none!important}
-  /* 3D notebook ring: drop the 4 thin side faces (28 fewer 3D layers) */
-  .nr-left,.nr-right,.nr-top,.nr-bot{display:none!important}
-  .nr-card{will-change:auto}
-  .nr-ring{will-change:transform}
-  /* cheaper hover/transition work on touch */
-  .cat-banner img,.cat-hero img{transition:none}
 }
 </style>
 <style>
@@ -1339,7 +1329,7 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
 .a-url-row{display:flex;gap:7px}
 .a-url-row input{flex:1;min-width:0}
 .a-cat-preview{
-  width:100%;aspect-ratio:2/1;border:1px solid var(--a-line2);border-radius:12px;overflow:hidden;
+  width:100%;aspect-ratio:16/5.6;border:1px solid var(--a-line2);border-radius:12px;overflow:hidden;
   background:#f1e8da;margin-bottom:9px;
 }
 .a-cat-preview img{width:100%;height:100%;object-fit:cover}
@@ -2236,7 +2226,7 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
         <div class="a-field"><label for="aCName">الاسم</label><input id="aCName" required /></div>
         <div class="a-field" style="max-width:140px"><label for="aCOrder">ترتيب العرض</label><input id="aCOrder" type="number" min="0" step="1" value="0" /></div>
         <div class="a-field">
-          <label>صور البانر <small style="font-weight:600;opacity:.7">(المقاس الموصى به: 1200×600 بكسل - نسبة 2:1)</small></label>
+          <label>صور البانر</label>
           <div class="a-images" id="aCatPreview"></div>
           <div class="a-upload-row">
             <label class="a-btn a-btn-ghost a-btn-sm a-file-btn">رفع صور (حتى 8)<input type="file" id="aCatFile" accept="image/*" multiple hidden /></label>
@@ -2462,7 +2452,7 @@ const FIREBASE_CONFIG = {
 };
 
 const CLOUDINARY_CONFIG = {
-  cloudName: "qamluj9v",  // Cloudinary cloud name
+  cloudName: "qamlui9v",  // Cloudinary cloud name
   uploadPreset: "ST shop" // unsigned upload preset
 };
 
@@ -2540,14 +2530,15 @@ function itemsLabel(n) {
   return `${n} منتج`;
 }
 
-function toast(message, bad = false) {
+function toast(message, bad = false, good = false) {
   const el = $("#toast");
   if (!el) return;
   el.textContent = message;
   el.classList.toggle("bad", !!bad);
+  el.classList.toggle("good", !!good && !bad);
   el.classList.add("on");
   clearTimeout(toast._timer);
-  toast._timer = setTimeout(() => el.classList.remove("on"), 2800);
+  toast._timer = setTimeout(() => el.classList.remove("on"), good ? 4500 : 2800);
 }
 
 function openModalEl(id) {
@@ -5079,7 +5070,7 @@ function saveProductForm(event) {
   };
   saveProductRecord(product).then(() => {
     closeAdminModal("aProductModal");
-    toast(existing ? "تم تحديث المنتج." : "تمت إضافة المنتج.");
+    toast(existing ? "تم تحديث المنتج." : "✓ تمت إضافة المنتج بنجاح", false, !existing);
   }).catch((err) => toast(`تعذّر الحفظ: ${err.message}`, true));
 }
 
@@ -5337,7 +5328,7 @@ function saveCategoryForm(event) {
   };
   saveCategoryRecord(category).then(() => {
     closeAdminModal("aCategoryModal");
-    toast(existing ? "تم تحديث التصنيف." : "تمت إضافة التصنيف.");
+    toast(existing ? "تم تحديث التصنيف." : "✓ تمت إضافة التصنيف بنجاح", false, !existing);
   }).catch((err) => toast(`تعذّر الحفظ: ${err.message}`, true));
 }
 
@@ -6146,7 +6137,7 @@ boot().catch((err) => {
   // keeps the hero smooth without changing the look. Dragging stays full-rate.
   var FRAME=MOBILE?40:0;
   var AUTO=reduce?0.12:0.22,drag=false,lastX=0,R=200,lastPaint=0,tt=0,shown=-1,CW=200;
-  var visible=true,running=false,raf=0,scrolling=false,scrollT=0;
+  var visible=true,running=false,raf=0;
   function size(){
     var W=box.clientWidth||500,cw=Math.min(W*(W<=480?0.29:0.27),150),t=Math.max(11,cw*0.075),pitch=cw+t*0.5;
     CW=cw;R=(pitch/2)/Math.tan(Math.PI/N);
@@ -6168,7 +6159,6 @@ boot().catch((err) => {
   function tick(t){
     raf=requestAnimationFrame(tick);
     if(FRAME&&!drag&&lastPaint&&t-lastPaint<FRAME)return;
-    if(MOBILE&&scrolling&&!drag){lastPaint=t;return;}
     var dt=Math.min(50,t-(lastPaint||t));lastPaint=t;tt=t;
     if(!drag){vel*=Math.pow(0.94,dt/16.7);rot+=(AUTO+vel)*dt/16.7;}
     paint();
@@ -6182,7 +6172,6 @@ boot().catch((err) => {
   function end(){drag=false;box.classList.remove('is-drag');if(Math.abs(vel)<AUTO)vel=0;}
   box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
   window.addEventListener('resize',size);
-  window.addEventListener('scroll',function(){scrolling=true;clearTimeout(scrollT);scrollT=setTimeout(function(){scrolling=false;},140);},{passive:true});
   if(window.IntersectionObserver){
     new IntersectionObserver(function(entries){
       visible=entries[0].isIntersecting;
