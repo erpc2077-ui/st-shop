@@ -17,7 +17,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Cairo:wght@400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Cairo:wght@400;500;600;700;800;900&family=Lilita+One&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
 /* =============================================================================
    ST SHOP — storefront styles
@@ -255,42 +255,68 @@ html[dir="ltr"] .hero h1 [data-i18n="hero.titleComma"]{display:none}
 .sec-link:hover{color:var(--primary);border-color:var(--primary)}
 
 /* ========================= category banners ============================= */
-.cat-list{display:flex;flex-direction:column;gap:22px}
-.cat-banner{
-  position:relative;display:block;min-height:238px;overflow:hidden;
-  border:3px solid var(--ink);border-radius:24px;background:var(--pink);
-  box-shadow:8px 8px 0 var(--shadow-ink);
-  transition:transform .18s ease,box-shadow .18s ease;
+.cat-list{display:flex;flex-direction:column;gap:16px}
+/* Image-only category banner (flat, like the reference): one fixed 2:1 ratio
+   (recommended upload 1200x600) on desktop and mobile, shown as a full cover. */
+.cat-banner,.cat-hero{
+  position:relative;display:block;width:100%;aspect-ratio:2/1;
+  overflow:hidden;border:0;border-radius:0;
+  background:var(--cream);box-shadow:none;
 }
-.cat-banner:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--shadow-ink)}
-.cat-banner img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:18% 50%;
-  transition:transform .4s ease;
+.cat-media{position:relative;display:block;width:100%;height:100%;overflow:hidden}
+.cat-media::before{display:none}
+.cat-banner img,.cat-hero img{
+  position:relative;display:block;width:100%;height:100%;padding:0;
+  object-fit:cover;object-position:center;
+  transition:transform .5s ease;
 }
-.cat-banner:hover img{transform:scale(1.025)}
+.cat-banner:hover img,.cat-hero:hover img{transform:scale(1.03)}
 .cat-banner__body{
-  position:absolute;right:5%;top:50%;transform:translateY(-50%);
-  width:min(45%,480px);text-align:start;
+  grid-column:2;grid-row:1;position:relative;width:auto;
+  padding:16px 22px;text-align:center;
 }
-.cat-banner__kicker{font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);opacity:.55}
-.cat-banner h3{
-  font-family:var(--font-display);font-size:clamp(25px,3vw,38px);line-height:1.1;margin:6px 0 5px;font-weight:800;
-  color:var(--white);
-  text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 3px 6px rgba(0,0,0,.35);
+/* Rose ruled-paper grid behind the curved category name: thin vertical and
+   horizontal lines, kept soft so the lettering stays easy to read. */
+.cat-banner__body,.cat-hero__body{
+  background-color:#fffaf4;
+  background-image:
+    linear-gradient(to right,rgba(184,12,90,.14) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(184,12,90,.14) 1px,transparent 1px);
+  background-size:20px 20px;
+  background-position:center center;
 }
-.cat-banner p{font-size:13px;color:var(--ink-soft);line-height:1.65;max-width:36ch}
-.cat-banner__foot{display:flex;align-items:center;gap:11px;margin-top:15px;flex-wrap:wrap}
+/* Same heavy geometric sans + spaced caption style as the reference banner,
+   only the palette changes: green/tan -> rose pink. */
+/* No kicker, no shop link, no product count - only the picture, the name
+   and a small caption, as in the reference. The empty rows keep the divider. */
+.cat-banner__kicker,.cat-go,.cat-count{display:none!important}
+/* Lilita One - the chunky display face from the reference. Arabic falls
+   back to Cairo, which keeps the same heavy geometric feel. */
+.cat-banner h3,.cat-hero h1{
+  font-family:"Lilita One",var(--font-body);font-weight:400;font-style:normal;letter-spacing:0;
+  color:var(--primary);text-align:center;display:block;margin:10px 0 8px;
+}
+/* Rounded title: the word sits on an arc, both ends dipping downward. */
+.cat-curved{width:100%;margin:4px 0 2px}
+.cat-curved svg{display:block;width:100%;height:auto;max-height:160px;overflow:visible}
+.cat-curved text{font-family:"Lilita One",var(--font-body);font-size:104px;fill:var(--primary);text-anchor:middle}
+.cat-banner p,.cat-hero p{
+  font-family:var(--font-body);font-size:11.5px;font-weight:700;
+  line-height:1.7;color:#c9799f;max-width:none;margin:0;text-align:center;
+}
+html[dir="ltr"] .cat-banner p,html[dir="ltr"] .cat-hero p{letter-spacing:.16em;text-transform:uppercase}
+.cat-banner__foot,.cat-hero__meta{display:none}
 .cat-go{
-  display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--cream);
-  border:2px solid var(--ink);border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:800;
+  display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:var(--white);
+  border:2px solid var(--primary);border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:800;
   transition:background .15s,color .15s;
 }
-.cat-banner:hover .cat-go{background:var(--primary);border-color:var(--primary)}
+.cat-banner:hover .cat-go{background:var(--primary-dark);border-color:var(--primary-dark)}
 .cat-count{
-  display:inline-flex;align-items:center;gap:5px;background:rgba(255,249,240,.72);
-  border:2px solid var(--ink);border-radius:999px;padding:5px 10px;font-size:10.5px;font-weight:800;
+  display:inline-flex;align-items:center;gap:5px;background:rgba(255,241,247,.85);
+  border:2px solid #e7b9cf;color:var(--primary-dark);border-radius:999px;padding:5px 10px;font-size:10.5px;font-weight:800;
 }
-html[dir="ltr"] .cat-banner__body{right:auto;left:auto;right:5%;text-align:left}
+
 
 /* ============================ product cards ============================ */
 .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
@@ -595,19 +621,8 @@ html:not([dir="rtl"]) .wa-help.show{opacity:1;visibility:visible;transform:trans
   padding:8px 13px;font-size:12.5px;font-weight:800;margin-bottom:22px;
 }
 .back-btn:hover{background:var(--pink)}
-.cat-hero{
-  position:relative;min-height:250px;border:3px solid var(--ink);border-radius:24px;
-  overflow:hidden;background:var(--pink);box-shadow:8px 8px 0 var(--shadow-ink);margin-bottom:32px;
-}
-.cat-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:18% 50%}
-.cat-hero__body{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:min(47%,500px)}
-.cat-hero h1{
-  font-family:var(--font-display);font-size:clamp(30px,4vw,48px);line-height:1.08;margin:6px 0 7px;font-weight:800;
-  color:var(--white);
-  text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 3px 6px rgba(0,0,0,.35);
-}
-.cat-hero p{font-size:14px;color:var(--ink-soft);max-width:40ch}
-.cat-hero__meta{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+.cat-hero{margin-bottom:32px}
+.cat-hero__body{display:none}
 .empty-state{
   border:2.5px dashed var(--ink);border-radius:22px;background:var(--white);
   padding:58px 24px;text-align:center;max-width:620px;margin:0 auto;
@@ -850,7 +865,7 @@ textarea.input{resize:vertical;min-height:72px}
   .hero-lead{max-width:60ch}
   .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
   .footer-brand-col{grid-column:1/-1}
-  .cat-banner__body{width:min(52%,430px)}
+  .cat-banner__body{width:auto;padding:20px 22px}
 }
 @media (max-width:760px){
   .wrap{width:min(100% - 28px,1180px)}
@@ -866,15 +881,9 @@ textarea.input{resize:vertical;min-height:72px}
   .p-price{font-size:15.5px}
   .p-body{padding:11px 12px 14px}
   .p-add{width:40px;height:40px}
-  .cat-banner{min-height:0;display:grid;grid-template-rows:158px auto;background:var(--cream)}
-  .cat-banner img{position:static;height:158px;object-position:20% 45%}
-  .cat-banner__body{position:static;transform:none;width:auto;padding:15px 17px 18px}
-  .cat-banner h3{font-size:26px}
-  .cat-banner h3,.cat-hero h1{color:var(--ink);text-shadow:none}
-  .cat-banner p{font-size:12px}
-  .cat-hero{min-height:0;display:grid;grid-template-rows:165px auto}
-  .cat-hero img{position:static;height:165px}
-  .cat-hero__body{position:static;transform:none;width:auto;padding:16px 18px 20px}
+  .cat-banner,.cat-hero{aspect-ratio:2/1;height:auto}
+  .cat-banner .cat-media,.cat-hero .cat-media{position:relative;width:100%;height:100%}
+  .cat-banner__body,.cat-hero__body{display:none}
   .section{padding:44px 0}
   .sec-head{margin-bottom:22px}
   .pm-grid{grid-template-columns:1fr}
@@ -1021,6 +1030,19 @@ html[data-theme="dark"] .cat-hero{background:var(--pink)}
 .total-row b,.checkout-line b,.checkout-line--total b{
   white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word
 }
+
+/* ===== mobile performance ===== */
+@media (max-width:900px),(pointer:coarse){
+  /* full-screen fixed film-grain + mix-blend-mode forces the whole screen to be
+     re-blended on every scroll frame: the main cause of ~15fps on phones */
+  body:not(.admin-mode)::after{display:none!important}
+  /* 3D notebook ring: drop the 4 thin side faces (28 fewer 3D layers) */
+  .nr-left,.nr-right,.nr-top,.nr-bot{display:none!important}
+  .nr-card{will-change:auto}
+  .nr-ring{will-change:transform}
+  /* cheaper hover/transition work on touch */
+  .cat-banner img,.cat-hero img{transition:none}
+}
 </style>
 <style>
 /* =============================================================================
@@ -1139,8 +1161,8 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
 .a-tb-out:hover{background:var(--a-bad);border-color:var(--a-bad);color:#fff}
 
 /* category banner slideshow */
-.cat-banner img.cs,.cat-hero img.cs{opacity:0;transition:opacity .9s ease,transform .4s ease}
-.cat-banner img.cs.on,.cat-hero img.cs.on{opacity:1}
+.cat-banner .cat-media.cs,.cat-hero .cat-media.cs{opacity:0;transition:opacity .9s ease}
+.cat-banner .cat-media.cs.on,.cat-hero .cat-media.cs.on{opacity:1}
 /* ===== Admin action buttons: rose, except delete/upload/sign-out ===== */
 #adminRoot .a-btn:not(#aSignOut):not(.a-btn-bad):not(.a-file-btn),
 #adminRoot .a-tb-view{
@@ -1317,7 +1339,7 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
 .a-url-row{display:flex;gap:7px}
 .a-url-row input{flex:1;min-width:0}
 .a-cat-preview{
-  width:100%;aspect-ratio:16/5.6;border:1px solid var(--a-line2);border-radius:12px;overflow:hidden;
+  width:100%;aspect-ratio:2/1;border:1px solid var(--a-line2);border-radius:12px;overflow:hidden;
   background:#f1e8da;margin-bottom:9px;
 }
 .a-cat-preview img{width:100%;height:100%;object-fit:cover}
@@ -2214,7 +2236,7 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
         <div class="a-field"><label for="aCName">الاسم</label><input id="aCName" required /></div>
         <div class="a-field" style="max-width:140px"><label for="aCOrder">ترتيب العرض</label><input id="aCOrder" type="number" min="0" step="1" value="0" /></div>
         <div class="a-field">
-          <label>صور البانر</label>
+          <label>صور البانر <small style="font-weight:600;opacity:.7">(المقاس الموصى به: 1200×600 بكسل - نسبة 2:1)</small></label>
           <div class="a-images" id="aCatPreview"></div>
           <div class="a-upload-row">
             <label class="a-btn a-btn-ghost a-btn-sm a-file-btn">رفع صور (حتى 8)<input type="file" id="aCatFile" accept="image/*" multiple hidden /></label>
@@ -3501,15 +3523,32 @@ function categoryName(cat) {
   if (!cat) return LANG === "en" ? "Uncategorised" : "بدون تصنيف";
   return cat.name;
 }
+/* Curved (rounded) category title: both ends dip down, middle rises - an arc. */
+function catCurvedTitle(cat, tag) {
+  const name = esc(categoryName(cat));
+  const id = "curve-" + String((cat && cat.id) || "x").replace(/[^a-zA-Z0-9_-]/g, "");
+  const fit = name.length > 12 ? ` textLength="540" lengthAdjust="spacingAndGlyphs"` : "";
+  return `<${tag} class="cat-curved"><svg viewBox="0 0 600 164" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${name}">
+    <defs><path id="${id}" d="M 20 140 Q 300 16 580 140" fill="none"/></defs>
+    <text><textPath href="#${id}" startOffset="50%" text-anchor="middle"${fit}>${name}</textPath></text>
+  </svg></${tag}>`;
+}
 function catImgs(cat, loading) {
   const list = cat && cat.images && cat.images.length ? cat.images : [(cat && cat.image) || FALLBACK_CATEGORY];
   const multi = list.length > 1;
-  return list.map((src, k) => `<img${multi ? ` class="cs${k === 0 ? " on" : ""}"` : ""} src="${esc(imgSrc(src))}" alt="${esc(categoryName(cat))}" loading="${k === 0 ? loading : "lazy"}" onerror="this.src='${FALLBACK_CATEGORY}'" />`).join("");
+  return list.map((src, k) => {
+    const url = esc(imgSrc(src));
+    const slide = multi ? ` cs${k === 0 ? " on" : ""}` : "";
+    return `<span class="cat-media${slide}" style="--ci:url(${url})"><img src="${url}" alt="${esc(categoryName(cat))}" loading="${k === 0 ? loading : "lazy"}" onerror="this.src='${FALLBACK_CATEGORY}';catBgFall(this)" /></span>`;
+  }).join("");
+}
+function catBgFall(img) {
+  if (img && img.parentNode) img.parentNode.style.setProperty("--ci", "url(" + img.src + ")");
 }
 setInterval(() => {
   if (document.hidden) return;
   document.querySelectorAll(".cat-banner, .cat-hero").forEach((box) => {
-    const imgs = Array.from(box.querySelectorAll("img.cs"));
+    const imgs = Array.from(box.querySelectorAll(".cat-media.cs"));
     if (imgs.length < 2) return;
     const cur = Math.max(0, imgs.findIndex((im) => im.classList.contains("on")));
     imgs[cur].classList.remove("on");
@@ -3699,6 +3738,8 @@ function blobToDataUrl(blob) {
   });
 }
 
+let cloudinaryBroken = false;
+
 async function uploadImage(file, kind) {
   if (!file || !String(file.type || "").startsWith("image/")) {
     throw new Error("الملف المختار ليس صورة.");
@@ -3707,20 +3748,36 @@ async function uploadImage(file, kind) {
     throw new Error("حجم الصورة كبير جدًا (الحد 30 ميغابايت).");
   }
   const isBanner = kind === "category";
-  const blob = await compressImage(file, isBanner ? 1600 : 1200, isBanner ? 0.85 : 0.82);
-  if (!isCloudinaryConfigured()) {
-    return blobToDataUrl(blob);
+  let blob = await compressImage(file, isBanner ? 1400 : 1200, isBanner ? 0.82 : 0.8);
+
+  if (isCloudinaryConfigured() && !cloudinaryBroken) {
+    try {
+      const form = new FormData();
+      form.append("file", blob, "stshop.jpg");
+      form.append("upload_preset", CLOUDINARY_CONFIG.uploadPreset);
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/image/upload`, {
+        method: "POST",
+        body: form
+      });
+      const data = await res.json();
+      if (res.ok && data.secure_url) return data.secure_url;
+      cloudinaryBroken = true;
+      console.warn("Cloudinary rejected the upload; saving the picture in Firebase instead.", data && data.error && data.error.message);
+    } catch (err) {
+      cloudinaryBroken = true;
+      console.warn("Cloudinary unreachable; saving the picture in Firebase instead.", err);
+    }
   }
-  const form = new FormData();
-  form.append("file", blob, "stshop.jpg");
-  form.append("upload_preset", CLOUDINARY_CONFIG.uploadPreset);
-  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/image/upload`, {
-    method: "POST",
-    body: form
-  });
-  const data = await res.json();
-  if (!res.ok || !data.secure_url) throw new Error((data && data.error && data.error.message) || "Cloudinary upload failed");
-  return data.secure_url;
+
+  // Cloudinary is optional. Base64 pictures are already supported everywhere
+  // in the app, so a broken / unsigned preset never blocks an upload again.
+  let dataUrl = await blobToDataUrl(blob);
+  if (dataUrl.length > 900000) {
+    blob = await compressImage(file, isBanner ? 1000 : 900, 0.62);
+    dataUrl = await blobToDataUrl(blob);
+  }
+  if (dataUrl.length > 950000) throw new Error("الصورة كبيرة جدًا. جرّب صورة أصغر.");
+  return dataUrl;
 }
 
 /* ------------------------------- utilities -------------------------------- */
@@ -3866,22 +3923,10 @@ function renderCategories() {
     root.innerHTML = `<div class="empty-inline"><b>${esc(t("cat.empty"))}</b><span>${esc(t("cat.emptySub"))}</span></div>`;
     return;
   }
-  root.innerHTML = state.categories.map((cat, i) => {
-    const count = state.products.filter((p) => p.categoryId === cat.id).length;
-    return `
-      <a class="cat-banner" href="#category/${esc(cat.id)}" style="--i:${i}">
-        ${catImgs(cat, i < 2 ? "eager" : "lazy")}
-        <div class="cat-banner__body">
-          <span class="cat-banner__kicker">ST SHOP · ${String(i + 1).padStart(2, "0")}</span>
-          <h3>${esc(categoryName(cat))}</h3>
-          ${categorySubtitle(cat) ? `<p>${esc(categorySubtitle(cat))}</p>` : ""}
-          <div class="cat-banner__foot">
-            <span class="cat-go">${esc(t("cat.go"))} <svg class="ic arrow" style="width:14px;height:14px"><use href="#i-arrow"/></svg></span>
-            <span class="cat-count">${esc(itemsLabel(count))}</span>
-          </div>
-        </div>
-      </a>`;
-  }).join("");
+  root.innerHTML = state.categories.map((cat, i) => `
+    <a class="cat-banner" href="#category/${esc(cat.id)}" style="--i:${i}">
+      ${catImgs(cat, i < 2 ? "eager" : "lazy")}
+    </a>`).join("");
 }
 
 /* -------------------------------- products -------------------------------- */
@@ -4140,15 +4185,6 @@ function renderCategoryPage(id) {
       <a class="back-btn" href="#home"><svg class="ic arrow" style="width:16px;height:16px"><use href="#i-arrow"/></svg> ${esc(t("common.back"))}</a>
       <div class="cat-hero">
         ${catImgs(cat, "eager")}
-        <div class="cat-hero__body">
-          <span class="cat-banner__kicker">ST SHOP · ${esc(t("cat.kicker"))}</span>
-          <h1>${esc(categoryName(cat))}</h1>
-          ${categorySubtitle(cat) ? `<p>${esc(categorySubtitle(cat))}</p>` : ""}
-          <div class="cat-hero__meta">
-            <span class="cat-count">${esc(itemsLabel(products.length))}</span>
-            <span class="cat-count">${esc(t("strip.cod"))}</span>
-          </div>
-        </div>
       </div>
       ${products.length
         ? `<div class="product-grid">${products.map(productCard).join("")}</div>`
@@ -6110,7 +6146,7 @@ boot().catch((err) => {
   // keeps the hero smooth without changing the look. Dragging stays full-rate.
   var FRAME=MOBILE?40:0;
   var AUTO=reduce?0.12:0.22,drag=false,lastX=0,R=200,lastPaint=0,tt=0,shown=-1,CW=200;
-  var visible=true,running=false,raf=0;
+  var visible=true,running=false,raf=0,scrolling=false,scrollT=0;
   function size(){
     var W=box.clientWidth||500,cw=Math.min(W*(W<=480?0.29:0.27),150),t=Math.max(11,cw*0.075),pitch=cw+t*0.5;
     CW=cw;R=(pitch/2)/Math.tan(Math.PI/N);
@@ -6132,6 +6168,7 @@ boot().catch((err) => {
   function tick(t){
     raf=requestAnimationFrame(tick);
     if(FRAME&&!drag&&lastPaint&&t-lastPaint<FRAME)return;
+    if(MOBILE&&scrolling&&!drag){lastPaint=t;return;}
     var dt=Math.min(50,t-(lastPaint||t));lastPaint=t;tt=t;
     if(!drag){vel*=Math.pow(0.94,dt/16.7);rot+=(AUTO+vel)*dt/16.7;}
     paint();
@@ -6145,6 +6182,7 @@ boot().catch((err) => {
   function end(){drag=false;box.classList.remove('is-drag');if(Math.abs(vel)<AUTO)vel=0;}
   box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
   window.addEventListener('resize',size);
+  window.addEventListener('scroll',function(){scrolling=true;clearTimeout(scrollT);scrollT=setTimeout(function(){scrolling=false;},140);},{passive:true});
   if(window.IntersectionObserver){
     new IntersectionObserver(function(entries){
       visible=entries[0].isIntersecting;
