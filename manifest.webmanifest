@@ -1,0 +1,32 @@
+{
+  "name": "ST SHOP — دفاتر وهدايا",
+  "short_name": "ST SHOP",
+  "description": "دفاتر أنمي وألعاب، سلاسل مفاتيح، بطاقات وعلب هدايا. توصيل لكل 58 ولاية والدفع عند الاستلام.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff7f0",
+  "theme_color": "#a80b52",
+  "icons": [
+    {
+      "src": "assets/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/brand/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

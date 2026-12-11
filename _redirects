@@ -1,0 +1,3 @@
+# Netlify / Cloudflare Pages redirects
+# Single-page storefront: every unknown path returns index.html (200).
+/*    /index.html   200

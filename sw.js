@@ -15,8 +15,17 @@
    ============================================================ */
 
 const PREFIX = "stshop-";
-const CACHE = "stshop-v9";
-const SHELL = ["./", "./index.html"];
+const CACHE = "stshop-v36";
+const SHELL = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./favicon.svg",
+  "./assets/brand/logo.svg",
+  "./assets/brand/icon-192.png",
+  "./assets/brand/icon-512.png",
+  "./assets/categories/fallback.svg"
+];
 
 const OFFLINE_PAGE = `<!doctype html><html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

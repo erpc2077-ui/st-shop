@@ -1,0 +1,67 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "stshop": {
+      ".read": false,
+      ".write": "auth != null && auth.token.email == 'stshop@gmail.com'",
+
+      "categories": {
+        ".read": true,
+        "$id": {
+          ".write": "auth != null && auth.token.email == 'stshop@gmail.com'"
+        }
+      },
+
+      "products": {
+        ".read": true,
+        "$id": {
+          ".write": "auth != null && auth.token.email == 'stshop@gmail.com'",
+          "stock": {
+            ".write": "auth != null && auth.token.email == 'stshop@gmail.com' ? true : (newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000 && (!data.exists() || newData.val() <= data.val()))"
+          }
+        }
+      },
+
+      "bundles": {
+        ".read": true,
+        "$id": {
+          ".write": "auth != null && auth.token.email == 'stshop@gmail.com'"
+        }
+      },
+
+      "reviews": {
+        ".read": true,
+        "$id": {
+          ".write": "auth != null && auth.token.email == 'stshop@gmail.com'"
+        }
+      },
+
+      "settings": {
+        ".read": true,
+        ".write": "auth != null && auth.token.email == 'stshop@gmail.com'"
+      },
+
+      "orders": {
+        ".read": "auth != null && auth.token.email == 'stshop@gmail.com'",
+        "$id": {
+          ".write": "auth != null && auth.token.email == 'stshop@gmail.com' ? true : (!data.exists() && newData.child('status').val() === 'new' && newData.child('name').isString() && newData.child('name').val().length >= 3 && newData.child('name').val().length <= 120 && newData.child('phone').isString() && newData.child('phone').val().length >= 9 && newData.child('phone').val().length <= 24 && newData.child('wilaya').isString() && newData.child('wilaya').val().length >= 2 && newData.child('commune').isString() && newData.child('commune').val().length >= 2 && newData.child('address').isString() && newData.child('address').val().length >= 5 && newData.child('total').isNumber() && newData.child('total').val() >= 0 && newData.child('createdAt').isNumber() && newData.child('items').hasChildren())"
+        }
+      },
+
+      "orderLimits": {
+        ".read": true,
+        "$key": {
+          "$day": {
+            ".write": "newData.exists() && newData.child('count').isNumber() && newData.child('count').val() >= 1 && newData.child('count').val() <= 3 && newData.child('updatedAt').isNumber() && (!data.exists() || newData.child('count').val() === data.child('count').val() + 1)"
+          }
+        }
+      },
+
+      "admin": {
+        ".read": "auth != null && auth.token.email == 'stshop@gmail.com'",
+        ".write": "auth != null && auth.token.email == 'stshop@gmail.com'"
+      }
+    }
+  }
+}
