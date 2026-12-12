@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <circle cx="120" cy="120" r="108" fill="#ffd9e4" stroke="#1d1b16" stroke-width="8"/>
+  <path d="M64 78 c18 -18 42 -22 56 -22 18 0 44 6 58 24" fill="none" stroke="#1d1b16" stroke-width="5" stroke-linecap="round" opacity=".3"/>
+  <text x="120" y="118" text-anchor="middle" fill="#1d1b16" font-family="Arial Black, Arial, sans-serif" font-size="64" font-weight="900" letter-spacing="-3">ST</text>
+  <text x="120" y="154" text-anchor="middle" fill="#b80c5a" font-family="Arial Black, Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="1">Shop</text>
+  <text x="120" y="182" text-anchor="middle" fill="#1d1b16" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="4">NOTEBOOKS</text>
+  <path d="M178 60 L181.36 68.64 L190 72 L181.36 75.36 L178 84 L174.64 75.36 L166 72 L174.64 68.64 Z" fill="#b80c5a" transform="rotate(0 178 72)"/>
+  <path d="M62 169.9 C45.5 158.9 47.7 142.4 62 151.75 C76.3 142.4 78.5 158.9 62 169.9Z" fill="#b80c5a" stroke="#1d1b16" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>

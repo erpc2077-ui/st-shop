@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+    <rect width="800" height="800" fill="#e8e4dd"/>
+    <path d="M0 720 C150 686 260 750 400 720 S650 686 800 720 V800 H0Z" fill="#fff9f0" opacity=".32"/>
+    <path d="M0 720 C150 686 260 750 400 720 S650 686 800 720" fill="none" stroke="#1d1b16" stroke-width="5" opacity=".16"/>
+    <g transform="translate(400 390) rotate(-3)">
+    <rect x="-160" y="-100" width="260" height="170" rx="12" fill="#fff9f0" stroke="#1d1b16" stroke-width="7" transform="rotate(-8)"/>
+    <rect x="-130" y="-110" width="260" height="170" rx="12" fill="#ffd9e4" stroke="#1d1b16" stroke-width="7" transform="rotate(7)"/>
+    <rect x="-110" y="-120" width="260" height="170" rx="12" fill="#1d1b16" stroke="#1d1b16" stroke-width="7"/>
+    <text x="20" y="-48" text-anchor="middle" fill="#fff9f0" font-family="Arial Black, Arial, sans-serif" font-size="24" font-weight="900">DEATH</text>
+    <text x="20" y="-18" text-anchor="middle" fill="#fff9f0" font-family="Arial Black, Arial, sans-serif" font-size="24" font-weight="900">NOTE</text>
+    <path d="M20 3 L24.2 13.8 L35 18 L24.2 22.2 L20 33 L15.8 22.2 L5 18 L15.8 13.8 Z" fill="#ffd9e4" transform="rotate(0 20 18)"/>
+  </g><g transform="translate(470 430) rotate(8)">
+    <rect x="-160" y="-100" width="260" height="170" rx="12" fill="#fff9f0" stroke="#1d1b16" stroke-width="7" transform="rotate(-8)"/>
+    <rect x="-130" y="-110" width="260" height="170" rx="12" fill="#ffd9e4" stroke="#1d1b16" stroke-width="7" transform="rotate(7)"/>
+    <rect x="-110" y="-120" width="260" height="170" rx="12" fill="#1d1b16" stroke="#1d1b16" stroke-width="7"/>
+    <text x="20" y="-48" text-anchor="middle" fill="#fff9f0" font-family="Arial Black, Arial, sans-serif" font-size="24" font-weight="900">DEATH</text>
+    <text x="20" y="-18" text-anchor="middle" fill="#fff9f0" font-family="Arial Black, Arial, sans-serif" font-size="24" font-weight="900">NOTE</text>
+    <path d="M20 3 L24.2 13.8 L35 18 L24.2 22.2 L20 33 L15.8 22.2 L5 18 L15.8 13.8 Z" fill="#ffd9e4" transform="rotate(0 20 18)"/>
+  </g><path d="M130 100 L135.6 114.4 L150 120 L135.6 125.6 L130 140 L124.4 125.6 L110 120 L124.4 114.4 Z" fill="#b80c5a" transform="rotate(0 130 120)"/><path d="M690 103.2 Q693.6 116.4 706.8 120 Q693.6 123.6 690 136.8 Q686.4 123.6 673.2 120 Q686.4 116.4 690 103.2Z" fill="#1d1b16"/><path d="M680 666.2 C653 648.2 656.6 621.2 680 636.5 C703.4 621.2 707 648.2 680 666.2Z" fill="#b80c5a" stroke="#1d1b16" stroke-width="3.6" stroke-linejoin="round"/><path d="M120 634 L124.48 645.52 L136 650 L124.48 654.48 L120 666 L115.52 654.48 L104 650 L115.52 645.52 Z" fill="#6f2ce3" transform="rotate(0 120 650)"/>
+  </svg>

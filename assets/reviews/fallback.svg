@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" direction="ltr">
+  <rect width="900" height="1200" fill="#ffd9e4"/>
+  <path d="M0 1010 C150 970 300 1050 450 1015 S750 970 900 1015 V1200 H0Z" fill="#fff9f0" opacity=".6"/>
+  <g transform="rotate(-3 450 600)">
+    <rect x="150" y="240" width="600" height="720" rx="28" fill="#fff9f0" stroke="#1d1b16" stroke-width="12"/>
+    <rect x="186" y="276" width="528" height="648" rx="16" fill="none" stroke="#b80c5a" stroke-width="4" opacity=".45"/>
+    <circle cx="450" cy="430" r="96" fill="#ffd9e4" stroke="#1d1b16" stroke-width="8"/>
+    <path d="M450 494 C400 460 406 402 450 432 C494 402 500 460 450 494Z" fill="#b80c5a"/>
+    <text x="450" y="620" text-anchor="middle" fill="#b80c5a" font-family="Arial Black, Arial, sans-serif" font-size="44" font-weight="900" letter-spacing="2">ST SHOP</text>
+    <text x="450" y="672" text-anchor="middle" fill="#1d1b16" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4">CUSTOMER REVIEW</text>
+    <text x="450" y="756" text-anchor="middle" fill="#f5a623" font-family="Arial, sans-serif" font-size="54" letter-spacing="8">★★★★★</text>
+    <text x="450" y="820" text-anchor="middle" fill="#6d6558" font-family="Arial, sans-serif" font-size="20" font-weight="700">آراء الزبائن</text>
+  </g>
+  <path d="M150 160 L160.4 186.6 L187 197 L160.4 207.4 L150 234 L139.6 207.4 L113 197 L139.6 186.6 Z" fill="#ffe6a3" stroke="#1d1b16" stroke-width="6"/>
+  <path d="M742 1010 L749.4 1028.6 L768 1036 L749.4 1043.4 L742 1062 L734.6 1043.4 L716 1036 L734.6 1028.6 Z" fill="#6f2ce3"/>
+</svg>

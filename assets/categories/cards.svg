@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560">
+    <rect width="1600" height="560" fill="#ccebd9"/>
+    <path d="M0 506 C210 470 356 536 570 506 S930 472 1140 506 S1440 532 1600 498 V560 H0Z" fill="#fff9f0" opacity=".36"/>
+    <path d="M0 506 C210 470 356 536 570 506 S930 472 1140 506 S1440 532 1600 498" fill="none" stroke="#1d1b16" stroke-width="5" opacity=".18"/>
+    <path d="M72.4 126.2 c-22 0 -34 -13 -34 -29 0 -18 14 -30 32 -30 3 -23 23 -38 46 -38 26 0 43 16 47 37 9 -6 19 -9 30 -9 25 0 44 19 44 44 0 3 0 6 -1 9 17 5 28 19 28 35 0 22 -18 38 -42 38 h-150Z" fill="#fff9f0" stroke="#1d1b16" stroke-width="4.5" stroke-linejoin="round"/><path d="M750 116.2 C723 98.2 726.6 71.2 750 86.5 C773.4 71.2 777 98.2 750 116.2Z" fill="#b80c5a" stroke="#1d1b16" stroke-width="3.6" stroke-linejoin="round"/><path d="M1430 90 L1435.6 104.4 L1450 110 L1435.6 115.6 L1430 130 L1424.4 115.6 L1410 110 L1424.4 104.4 Z" fill="#1d1b16" transform="rotate(0 1430 110)"/><path d="M1180 413.2 Q1183.6 426.4 1196.8 430 Q1183.6 433.6 1180 446.8 Q1176.4 433.6 1163.2 430 Q1176.4 426.4 1180 413.2Z" fill="#1d1b16"/>
+     <g transform="translate(420 300) rotate(-4)">
+    <rect x="-160" y="-100" width="260" height="170" rx="12" fill="#fff9f0" stroke="#1d1b16" stroke-width="7" transform="rotate(-8)"/>
+    <rect x="-130" y="-110" width="260" height="170" rx="12" fill="#ffd9e4" stroke="#1d1b16" stroke-width="7" transform="rotate(7)"/>
+    <rect x="-110" y="-120" width="260" height="170" rx="12" fill="#1d1b16" stroke="#1d1b16" stroke-width="7"/>
+    <text x="20" y="-48" text-anchor="middle" fill="#fff9f0" font-family="Arial Black, Arial, sans-serif" font-size="24" font-weight="900">DEATH</text>
+    <text x="20" y="-18" text-anchor="middle" fill="#fff9f0" font-family="Arial Black, Arial, sans-serif" font-size="24" font-weight="900">NOTE</text>
+    <path d="M20 3 L24.2 13.8 L35 18 L24.2 22.2 L20 33 L15.8 22.2 L5 18 L15.8 13.8 Z" fill="#ffd9e4" transform="rotate(0 20 18)"/>
+  </g><g transform="translate(760 340) rotate(8)">
+    <rect x="-160" y="-100" width="260" height="170" rx="12" fill="#fff9f0" stroke="#1d1b16" stroke-width="7" transform="rotate(-8)"/>
+    <rect x="-130" y="-110" width="260" height="170" rx="12" fill="#ffd9e4" stroke="#1d1b16" stroke-width="7" transform="rotate(7)"/>
+    <rect x="-110" y="-120" width="260" height="170" rx="12" fill="#1d1b16" stroke="#1d1b16" stroke-width="7"/>
+    <text x="20" y="-48" text-anchor="middle" fill="#fff9f0" font-family="Arial Black, Arial, sans-serif" font-size="24" font-weight="900">DEATH</text>
+    <text x="20" y="-18" text-anchor="middle" fill="#fff9f0" font-family="Arial Black, Arial, sans-serif" font-size="24" font-weight="900">NOTE</text>
+    <path d="M20 3 L24.2 13.8 L35 18 L24.2 22.2 L20 33 L15.8 22.2 L5 18 L15.8 13.8 Z" fill="#ffd9e4" transform="rotate(0 20 18)"/>
+  </g>
+     <g transform="translate(1080 300) rotate(8)"><rect x="-120" y="-78" width="240" height="156" rx="10" fill="#fff9f0" stroke="#1d1b16" stroke-width="7"/><path d="M-120 -78 L0 12 L120 -78" fill="none" stroke="#1d1b16" stroke-width="6"/><path d="M-120 78 L-22 -4 M120 78 L22 -4" fill="none" stroke="#1d1b16" stroke-width="5"/><rect x="-38" y="-48" width="76" height="60" rx="4" fill="#ffd9e4" stroke="#1d1b16" stroke-width="4"/></g>
+     <path d="M1380 416 L1383.92 426.08 L1394 430 L1383.92 433.92 L1380 444 L1376.08 433.92 L1366 430 L1376.08 426.08 Z" fill="#b80c5a" transform="rotate(0 1380 430)"/>
+  </svg>

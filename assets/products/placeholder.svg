@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <rect width="800" height="800" fill="#ffd9e4"/>
+  <path d="M0 690 C120 650 240 720 380 690 S620 650 800 690 V800 H0Z" fill="#fff9f0" opacity=".55"/>
+  <g transform="rotate(-4 400 400)">
+    <rect x="238" y="188" width="324" height="430" rx="26" fill="#fff9f0" stroke="#1d1b16" stroke-width="12"/>
+    <rect x="264" y="214" width="272" height="378" rx="14" fill="none" stroke="#b80c5a" stroke-width="4" opacity=".5"/>
+    <path d="M400 380 C352 348 358 300 400 327 C442 300 448 348 400 380Z" fill="#ffd9e4" stroke="#1d1b16" stroke-width="6" stroke-linejoin="round"/>
+    <text x="400" y="500" text-anchor="middle" fill="#b80c5a" font-family="Arial Black, Arial, sans-serif" font-size="36" font-weight="900" letter-spacing="2">ST SHOP</text>
+    <text x="400" y="536" text-anchor="middle" fill="#1d1b16" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="5">HANDMADE</text>
+  </g>
+  <path d="M148 150 L158.4 176.6 L185 187 L158.4 197.4 L148 224 L137.6 197.4 L111 187 L137.6 176.6 Z" fill="#ffe6a3" stroke="#1d1b16" stroke-width="6"/>
+  <path d="M650 610 L656.16 625.84 L672 632 L656.16 638.16 L650 654 L643.84 638.16 L628 632 L643.84 625.84 Z" fill="#6f2ce3"/>
+</svg>

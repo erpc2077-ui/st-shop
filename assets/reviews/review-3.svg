@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <rect width="900" height="1200" fill="#ece5dd"/>
+  <g opacity=".18" fill="#8a7f72"><circle cx="110" cy="330" r="5"/><circle cx="760" cy="380" r="6"/><circle cx="180" cy="760" r="5"/><circle cx="830" cy="880" r="6"/><circle cx="120" cy="1010" r="4"/><circle cx="660" cy="1060" r="6"/></g>
+
+  <rect width="900" height="136" fill="#075e54"/>
+  <path d="M62 68 L40 86 L62 104" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="68" r="30" fill="#25d366"/>
+  <text x="132" y="79" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="30" font-weight="700" fill="#fff">ST</text>
+  <text x="180" y="62" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="30" font-weight="700" fill="#fff">ST SHOP</text>
+  <text x="180" y="94" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="19" fill="#c9e8e2">متصل الآن</text>
+
+  <rect x="392" y="158" width="116" height="40" rx="20" fill="#fff" opacity=".85"/>
+  <text x="450" y="186" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="19" fill="#7a756e">اليوم</text>
+
+  <g data-bubble="1">
+    <rect x="200" y="226" width="660" height="232" rx="20" fill="#dcf8c6"/>
+    <path d="M858 252 L890 240 L890 284 Z" fill="#dcf8c6"/>
+    <text x="826" y="292" text-anchor="end" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="30" fill="#111b21">طلبت علبة هدايا لصاحبي</text>
+    <text x="826" y="338" text-anchor="end" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="30" fill="#111b21">وعجباتو بزاف</text>
+    <text x="826" y="384" text-anchor="end" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="30" fill="#111b21">تعامل راقي، شكراً</text>
+    <text x="830" y="424" text-anchor="end" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="17" fill="#667781">2:05 م</text>
+  </g>
+  <g data-bubble="2">
+    <rect x="40" y="480" width="540" height="186" rx="20" fill="#ffffff"/>
+    <path d="M42 506 L10 494 L10 538 Z" fill="#ffffff"/>
+    <text x="546" y="546" text-anchor="end" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="30" fill="#111b21">ربي يخليك، هذا واجبنا 🌟</text>
+    <text x="546" y="592" text-anchor="end" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="30" fill="#111b21">مرحبا بيك في أي وقت</text>
+    <text x="550" y="632" text-anchor="end" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="17" fill="#667781">2:08 م</text>
+  </g>
+  <g data-bubble="3">
+    <rect x="260" y="688" width="600" height="186" rx="20" fill="#dcf8c6"/>
+    <path d="M858 714 L890 702 L890 746 Z" fill="#dcf8c6"/>
+    <text x="826" y="754" text-anchor="end" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="30" fill="#111b21">إن شاء الله نطلب مرة أخرى</text>
+    <text x="826" y="800" text-anchor="end" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="30" fill="#111b21">قريباً 🙌</text>
+    <text x="830" y="840" text-anchor="end" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="17" fill="#667781">2:09 م</text>
+  </g>
+  <g data-bubble="4">
+    <rect x="40" y="896" width="520" height="186" rx="20" fill="#ffffff"/>
+    <path d="M42 922 L10 910 L10 954 Z" fill="#ffffff"/>
+    <text x="526" y="962" text-anchor="end" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="30" fill="#111b21">في انتظارك 😊</text>
+    <text x="526" y="1008" text-anchor="end" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="30" fill="#111b21">ST SHOP</text>
+    <text x="530" y="1048" text-anchor="end" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="17" fill="#667781">2:10 م</text>
+  </g>
+
+  <rect y="1120" width="900" height="80" fill="#f0f0f0"/>
+  <rect x="40" y="1136" width="700" height="50" rx="25" fill="#fff"/>
+  <text x="72" y="1168" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="21" fill="#a8a8a8">اكتب رسالة</text>
+  <circle cx="810" cy="1161" r="28" fill="#25d366"/>
+  <path d="M798 1161 L822 1161 M812 1150 L822 1161 L812 1172" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

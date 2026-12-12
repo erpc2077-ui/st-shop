@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560">
+    <rect width="1600" height="560" fill="#ffe6a3"/>
+    <path d="M0 506 C210 470 356 536 570 506 S930 472 1140 506 S1440 532 1600 498 V560 H0Z" fill="#fff9f0" opacity=".36"/>
+    <path d="M0 506 C210 470 356 536 570 506 S930 472 1140 506 S1440 532 1600 498" fill="none" stroke="#1d1b16" stroke-width="5" opacity=".18"/>
+    <path d="M90 82 L95.04 94.96 L108 100 L95.04 105.04 L90 118 L84.96 105.04 L72 100 L84.96 94.96 Z" fill="#1d1b16" transform="rotate(0 90 100)"/><path d="M700 63.2 Q703.6 76.4 716.8 80 Q703.6 83.6 700 96.8 Q696.4 83.6 683.2 80 Q696.4 76.4 700 63.2Z" fill="#1d1b16"/><path d="M760 466.2 C733 448.2 736.6 421.2 760 436.5 C783.4 421.2 787 448.2 760 466.2Z" fill="#b80c5a" stroke="#1d1b16" stroke-width="3.6" stroke-linejoin="round"/><path d="M1450 78 L1456.16 93.84 L1472 100 L1456.16 106.16 L1450 122 L1443.84 106.16 L1428 100 L1443.84 93.84 Z" fill="#6f2ce3" transform="rotate(0 1450 100)"/>
+     <g transform="translate(280 260)">
+    <circle cx="0" cy="-111.30000000000001" r="25.200000000000003" fill="none" stroke="#1d1b16" stroke-width="8.4"/>
+    <path d="M0 -86.10000000000001 v27.3" stroke="#1d1b16" stroke-width="7.3500000000000005"/>
+    <circle cx="0" cy="0" r="73.5" fill="#ffd9e4" stroke="#1d1b16" stroke-width="7.3500000000000005"/>
+    <path d="M0 -65.10000000000001 L18.228000000000005 -18.228000000000005 L65.10000000000001 0 L18.228000000000005 18.228000000000005 L0 65.10000000000001 L-18.228000000000005 18.228000000000005 L-65.10000000000001 0 L-18.228000000000005 -18.228000000000005 Z" fill="#ffd9e4" transform="rotate(#b80c5a 0 0)"/>
+    <circle cx="0" cy="-46.2" r="7.3500000000000005" fill="#1d1b16"/>
+    <text x="0" y="-96.60000000000001" text-anchor="middle" fill="#1d1b16" font-family="Arial Black, Arial, sans-serif" font-size="13.65" font-weight="900" letter-spacing="2">ST SHOP</text>
+  </g><g transform="translate(490 300)">
+    <circle cx="0" cy="-95.4" r="21.6" fill="none" stroke="#1d1b16" stroke-width="7.2"/>
+    <path d="M0 -73.8 v23.400000000000002" stroke="#1d1b16" stroke-width="6.3"/>
+    <circle cx="0" cy="0" r="63" fill="#ffd9e4" stroke="#1d1b16" stroke-width="6.3"/>
+    <path d="M0 37.26 C-62.099999999999994 -4.14 -53.81999999999999 -66.24 0 -31.049999999999997 C53.81999999999999 -66.24 62.099999999999994 -4.14 0 37.26Z" fill="#b80c5a" stroke="#b80c5a" stroke-width="8.28" stroke-linejoin="round"/>
+    <circle cx="0" cy="-39.6" r="6.3" fill="#1d1b16"/>
+    <text x="0" y="-82.8" text-anchor="middle" fill="#1d1b16" font-family="Arial Black, Arial, sans-serif" font-size="11.700000000000001" font-weight="900" letter-spacing="2">ST SHOP</text>
+  </g><g transform="translate(680 250)">
+    <circle cx="0" cy="-106" r="24" fill="none" stroke="#1d1b16" stroke-width="8"/>
+    <path d="M0 -82 v26" stroke="#1d1b16" stroke-width="7"/>
+    <circle cx="0" cy="0" r="70" fill="#ffd9e4" stroke="#1d1b16" stroke-width="7"/>
+    <circle cx="0" cy="0" r="54" fill="#ded4ff" stroke="#1d1b16" stroke-width="6"/>
+    <circle cx="0" cy="-44" r="7" fill="#1d1b16"/>
+    <text x="0" y="-92" text-anchor="middle" fill="#1d1b16" font-family="Arial Black, Arial, sans-serif" font-size="13" font-weight="900" letter-spacing="2">ST SHOP</text>
+  </g>
+     <g transform="translate(900 330)">
+    <circle cx="0" cy="-76.32" r="17.28" fill="none" stroke="#1d1b16" stroke-width="5.76"/>
+    <path d="M0 -59.04 v18.72" stroke="#1d1b16" stroke-width="5.04"/>
+    <circle cx="0" cy="0" r="50.4" fill="#ffd9e4" stroke="#1d1b16" stroke-width="5.04"/>
+    <path d="M0 -44.64 L12.499200000000002 -12.499200000000002 L44.64 0 L12.499200000000002 12.499200000000002 L0 44.64 L-12.499200000000002 12.499200000000002 L-44.64 0 L-12.499200000000002 -12.499200000000002 Z" fill="#ffd9e4" transform="rotate(#b80c5a 0 0)"/>
+    <circle cx="0" cy="-31.68" r="5.04" fill="#1d1b16"/>
+    <text x="0" y="-66.24" text-anchor="middle" fill="#1d1b16" font-family="Arial Black, Arial, sans-serif" font-size="9.36" font-weight="900" letter-spacing="2">ST SHOP</text>
+  </g><path d="M1130 154.6 Q1133.3 166.7 1145.4 170 Q1133.3 173.3 1130 185.4 Q1126.7 173.3 1114.6 170 Q1126.7 166.7 1130 154.6Z" fill="#1d1b16"/><path d="M1250 439.8 C1217 417.8 1221.4 384.8 1250 403.5 C1278.6 384.8 1283 417.8 1250 439.8Z" fill="#b80c5a" stroke="#1d1b16" stroke-width="4.4" stroke-linejoin="round"/>
+  </svg>
