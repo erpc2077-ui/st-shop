@@ -18,7 +18,7 @@
         "$id": {
           ".write": "auth != null && auth.token.email == 'stshop@gmail.com'",
           "stock": {
-            ".write": "auth != null && auth.token.email == 'stshop@gmail.com' ? true : (newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000 && (!data.exists() || newData.val() <= data.val()))"
+            ".write": "auth != null && auth.token.email == 'stshop@gmail.com' ? true : (newData.isNumber() && data.exists() && root.child('stshop/products/' + $id + '/name').exists() && newData.val() >= 0 && newData.val() <= data.val())"
           }
         }
       },
@@ -53,7 +53,7 @@
         ".read": true,
         "$key": {
           "$day": {
-            ".write": "newData.exists() && newData.child('count').isNumber() && newData.child('count').val() >= 1 && newData.child('count').val() <= 3 && newData.child('updatedAt').isNumber() && (!data.exists() || newData.child('count').val() === data.child('count').val() + 1)"
+            ".write": "newData.exists() && newData.child('count').isNumber() && newData.child('count').val() >= 1 && newData.child('count').val() <= 3 && newData.child('updatedAt').isNumber() && newData.child('count').val() === (data.exists() ? data.child('count').val() + 1 : 1)"
           }
         }
       },

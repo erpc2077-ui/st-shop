@@ -15,7 +15,7 @@
    ============================================================ */
 
 const PREFIX = "stshop-";
-const CACHE = "stshop-v36";
+const CACHE = "stshop-v38";
 const SHELL = [
   "./",
   "./index.html",
@@ -24,7 +24,14 @@ const SHELL = [
   "./assets/brand/logo.svg",
   "./assets/brand/icon-192.png",
   "./assets/brand/icon-512.png",
-  "./assets/categories/fallback.svg"
+  "./assets/categories/fallback.svg",
+  "./assets/covers/killua.webp",
+  "./assets/covers/conan.webp",
+  "./assets/covers/tokito.webp",
+  "./assets/covers/shinobu.webp",
+  "./assets/covers/one-piece.webp",
+  "./assets/covers/nana.webp",
+  "./assets/covers/bakugo.webp"
 ];
 
 const OFFLINE_PAGE = `<!doctype html><html lang="ar" dir="rtl"><head>
@@ -41,7 +48,7 @@ button{border:3px solid #1d1b16;border-radius:12px;background:#ffd93d;color:#1d1
 self.addEventListener("install", (e) => {
   e.waitUntil(
     caches.open(CACHE)
-      .then((cache) => Promise.all(SHELL.map((url) => cache.add(url).catch(() => {}))))
+      .then((cache) => Promise.all(SHELL.map((url) => cache.add(new Request(url, { cache: "reload" })).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });
@@ -67,40 +74,52 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== self.location.origin) return;
   if (/(^|\/)sw\.js$/.test(url.pathname)) return;
 
-  /* الصفحة: الشبكة أولاً حتى يصل التحديث، والنسخة المحفوظة عند انقطاع الاتصال */
+  /* الصفحة: الشبكة أولاً (بمهلة 4 ثوانٍ) حتى يصل التحديث،
+     وإن تأخرت الشبكة أو انقطعت تُفتح النسخة المحفوظة */
   if (req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html")) {
-    e.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (!res || !res.ok) throw new Error("bad response");
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-          return res;
-        })
-        .catch(() =>
-          caches.match(req)
-            .then((hit) => hit || caches.match("./index.html"))
-            .then((hit) => hit || new Response(OFFLINE_PAGE, {
-              headers: { "Content-Type": "text/html; charset=utf-8" }, status: 503
-            }))
-        )
-    );
+    e.respondWith((async () => {
+      const network = fetch(req).then((res) => {
+        if (!res || !res.ok) throw new Error("bad response");
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+        return res;
+      });
+      const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 4000));
+      try {
+        return await Promise.race([network, timeout]);
+      } catch (err) {
+        const hit = (await caches.match(req)) || (await caches.match("./index.html"));
+        if (hit) {
+          e.waitUntil(network.catch(() => {}));   /* يكمل التحديث في الخلفية */
+          return hit;
+        }
+        try {
+          return await network;                   /* لا نسخة محفوظة: ننتظر الشبكة */
+        } catch (err2) {
+          return new Response(OFFLINE_PAGE, {
+            headers: { "Content-Type": "text/html; charset=utf-8" }, status: 503
+          });
+        }
+      }
+    })());
     return;
   }
 
-  /* باقي ملفات الموقع: من الكاش أولاً، وتحديث هادئ في الخلفية */
+  /* باقي ملفات الموقع: من الكاش أولاً، وتحديث هادئ في الخلفية
+     (cache: "no-cache" = يتحقق من الخادم فتصل الصور المستبدلة ولو كان كاش المتصفح صالحاً) */
   e.respondWith(
     caches.match(req).then((hit) => {
-      const net = fetch(req)
+      const net = fetch(req, { cache: "no-cache" })
         .then((res) => {
-          if (res && res.ok) {
+          if (res && res.ok && res.status === 200) {
             const copy = res.clone();
             caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
           }
           return res;
         })
-        .catch(() => hit);
-      return hit || net;
+        .catch(() => hit || Response.error());
+      if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
+      return net;
     })
   );
 });

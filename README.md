@@ -18,7 +18,7 @@ The whole storefront is **one file** (`index.html`) plus the `assets/` folder. N
   - Fixed WhatsApp button and responsive layout for phones, tablets and desktop.
   - English toggle for the storefront; Arabic is the default.
 
-- **Admin (`footer → gear icon`)**
+- **Admin (`/#admin` link only)**
   - Password gate (demo password: `123456`).
   - Dashboard stats, product CRUD, category CRUD, order cards, settings.
   - Product fields: name, up to 7 images, price, stock, category. Badges are derived automatically (new / low stock / out of stock).
@@ -93,7 +93,7 @@ This concatenates the HTML, CSS and JS into `index.html`. Deploy the rebuilt fil
 
 ## 1. Change the store details
 
-Open the store, scroll to the footer and click the small **gear** icon (or open `#admin`).
+Open the admin panel directly with the private link **`/#admin`** (or `index.html#admin`). There is no admin icon in the storefront; visitors only see the shop. The admin address is not written anywhere in the page.
 
 The login uses the Firebase Authentication account for the store. The email is **never written into the page and never prefilled**: after signing out, the next login must type it again. Visitors never see the admin address in the gate or the panel. The password is the password of that Firebase account. In demo mode only (Firebase unreachable) the fallback password is `123456`.
 
