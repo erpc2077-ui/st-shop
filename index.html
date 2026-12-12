@@ -868,6 +868,9 @@ textarea.input{resize:vertical;min-height:72px}
 .gate-err{display:none;background:rgba(214,59,59,.1);border:1px solid rgba(214,59,59,.45);color:#a12323;border-radius:9px;padding:8px 10px;font-size:11.5px;margin-top:10px;text-align:center}
 .gate-err.on{display:block}
 .gate-hint{font-size:10px;color:var(--muted);margin:12px 0 0!important}
+.gate-link{display:block;width:100%;margin-top:8px;background:none;border:0;color:#8e0846;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#gateHint{text-align:center}
+#gateHint[hidden],#gateForgot[hidden]{display:none}
 .gate-hint code{background:var(--surface);padding:2px 5px;border-radius:5px;color:var(--primary)}
 
 /* ============================== responsive ============================== */
@@ -2028,8 +2031,10 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
     </div>
     <label for="gatePass">كلمة السر</label>
     <input type="password" id="gatePass" autocomplete="current-password" required />
+    <p class="gate-hint" id="gateHint">كلمة السر هي كلمة سر حساب Firebase الخاص بالإدارة.</p>
     <div class="gate-err" id="gateErr" role="alert"></div>
     <button class="btn btn-primary" type="submit">فتح لوحة التحكم</button>
+    <button class="gate-link" type="button" id="gateForgot">نسيت كلمة السر؟</button>
     <button class="btn btn-ghost" type="button" id="gateCancel">العودة للمتجر</button>
   </form>
 </div>
@@ -2791,7 +2796,7 @@ const I18N = {
     "badge.out": "نفدت",
     "checkout.kicker": "الطلب",
     "checkout.title": "معلومات التوصيل",
-    "checkout.sub": "عمري المعلومات ونأكدو الطلب على واتساب.",
+    "checkout.sub": "عمري المعلومات ونأكدو الطلب.",
     "checkout.name": "الاسم الكامل",
     "checkout.namePh": "مثلاً: أمينة بن علي",
     "checkout.phone": "رقم الهاتف",
@@ -2814,7 +2819,7 @@ const I18N = {
     "checkout.deliveryFee": "التوصيل",
     "checkout.total": "المجموع الكلي",
     "checkout.days": "تقدير {n} أيام",
-    "checkout.submit": "تأكيد الطلب على واتساب",
+    "checkout.submit": "تأكيد الطلب",
     "checkout.back": "رجوع للسلة",
     "checkout.errName": "عمري الاسم الكامل.",
     "checkout.errPhone": "رقم الهاتف ما يصلحش. اكتبي رقم جزائري صحيح.",
@@ -2823,7 +2828,7 @@ const I18N = {
     "checkout.errAddress": "عمري العنوان.",
     "checkout.errEmpty": "السلة فارغة.",
     "checkout.errWa": "رقم واتساب المتجر غير مضبوط. راسلينا على إنستغرام.",
-    "checkout.errLimit": "وصلنا العدد الأقصى من الطلبات لهذا الرقم اليوم. جرّبي غدًا أو راسلينا على واتساب.",
+    "checkout.errLimit": "وصلنا العدد الأقصى من الطلبات لهذا الرقم اليوم. جرّبي غدًا.",
     "checkout.errGeneric": "ما قدرناش نأكدو الطلب. عاودي المحاولة من فضلك.",
     "checkout.busy": "جارٍ تأكيد الطلب…",
     "checkout.successTitle": "وصل طلبك!",
@@ -2940,7 +2945,7 @@ const I18N = {
     "badge.out": "SOLD OUT",
     "checkout.kicker": "Checkout",
     "checkout.title": "Delivery details",
-    "checkout.sub": "Fill this in and we'll confirm your order on WhatsApp.",
+    "checkout.sub": "Fill this in and we'll confirm your order.",
     "checkout.name": "Full name",
     "checkout.namePh": "e.g. Amina Benali",
     "checkout.phone": "Phone number",
@@ -2963,7 +2968,7 @@ const I18N = {
     "checkout.deliveryFee": "Delivery",
     "checkout.total": "Total",
     "checkout.days": "About {n} days",
-    "checkout.submit": "Confirm on WhatsApp",
+    "checkout.submit": "Confirm order",
     "checkout.back": "Back to cart",
     "checkout.errName": "Please enter your full name.",
     "checkout.errPhone": "That phone number doesn't look right. Enter a valid Algerian number.",
@@ -2972,7 +2977,7 @@ const I18N = {
     "checkout.errAddress": "Please enter your address.",
     "checkout.errEmpty": "Your cart is empty.",
     "checkout.errWa": "The store WhatsApp number is not set yet. Message us on Instagram.",
-    "checkout.errLimit": "This phone number reached today's order limit. Try again tomorrow or message us on WhatsApp.",
+    "checkout.errLimit": "This phone number reached today's order limit. Try again tomorrow.",
     "checkout.errGeneric": "We couldn't confirm the order. Please try again.",
     "checkout.busy": "Confirming your order…",
     "checkout.successTitle": "Order received!",
@@ -4890,7 +4895,6 @@ function openCheckout() {
         </div>
         <div class="checkout-actions">
           <button class="btn btn-primary" type="submit">
-            <svg class="ic ic-fill" style="width:18px;height:18px"><use href="#i-wa"/></svg>
             ${esc(t("checkout.submit"))}
           </button>
           <button class="btn btn-ghost" type="button" data-checkout-back>${esc(t("checkout.back"))}</button>
@@ -4963,7 +4967,6 @@ async function submitCheckout(event) {
   if (!commune) return checkoutError(t("checkout.errCommune"));
   if (address.length < 5) return checkoutError(t("checkout.errAddress"));
   if (missingDesign) return checkoutError(t("checkout.errDesign", { name: missingDesign }));
-  if (!waNumber()) return checkoutError(t("checkout.errWa"));
 
   // Silent anti-spam: hidden field + human fill time + duplicate guard.
   const honey = $("#coWebsite");
@@ -4986,17 +4989,7 @@ async function submitCheckout(event) {
     return checkoutError(t("checkout.errLimit"));
   }
 
-  // Keep the popup handle from the click, then reserve a shared slot before
-  // opening WhatsApp. If the phone already used its 3 orders today, the blank
-  // tab is closed and the cart stays untouched.
-  const win = window.open("", "_blank");
-  if (win) {
-    try {
-      win.document.title = "ST SHOP";
-      win.document.body.style.cssText = "margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#fff7f0;color:#1d1b16";
-      win.document.body.innerHTML = "<p>جارٍ تأكيد الطلب…</p>";
-    } catch (err) { /* ignore */ }
-  }
+  // Reserve a shared slot (daily limit per phone) before saving the order.
   checkoutBusy = true;
   const submitBtn = $("#checkoutForm button[type=submit]");
   const submitLabel = submitBtn ? submitBtn.innerHTML : "";
@@ -5008,7 +5001,6 @@ async function submitCheckout(event) {
   let slot = false;
   try { slot = await reserveOrderSlot(phoneDigits, day); } catch (err) { slot = false; }
   if (!slot) {
-    if (win) { try { win.close(); } catch (err) { /* ignore */ } }
     checkoutBusy = false;
     if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = submitLabel; }
     return checkoutError(t("checkout.errLimit"));
@@ -5051,17 +5043,11 @@ async function submitCheckout(event) {
     createdAt: Date.now(),
     restored: false
   };
-  // Persist the order locally before opening WhatsApp. Even if Firebase is
+  // Persist the order locally. Even if Firebase is
   // slow, offline or under pressure, the outbox will retry it automatically.
   if (isFirebaseConfigured()) queueOrder(order);
   const text = buildOrderText(order);
   lastOrderText = text;
-  const link = waLink(text);
-  if (win) {
-    try { win.location.replace(link); } catch (err) { window.open(link, "_blank"); }
-  } else {
-    window.open(link, "_blank");
-  }
 
   lines.forEach((line) => {
     if (line.kind === "bundle") {
@@ -5085,10 +5071,6 @@ async function submitCheckout(event) {
       <p>${esc(t("checkout.successSub"))}</p>
       <div class="success-code">${esc(order.code)}</div>
       <div style="display:flex;flex-direction:column;gap:8px;max-width:320px;margin:0 auto">
-        <a class="btn btn-primary" href="${esc(link)}" target="_blank" rel="noopener">
-          <svg class="ic ic-fill" style="width:18px;height:18px"><use href="#i-wa"/></svg>
-          ${esc(t("checkout.successWa"))}
-        </a>
         <button class="btn btn-ghost" type="button" id="copyOrderBtn">
           <svg class="ic"><use href="#i-copy"/></svg>
           ${esc(t("checkout.successCopy"))}
@@ -5097,7 +5079,6 @@ async function submitCheckout(event) {
       </div>
     </div>`;
   checkoutBusy = false;
-  if (!win) toast(t("checkout.successSub"));
 }
 
 function copyOrderText() {
@@ -5157,7 +5138,14 @@ async function requestAdmin() {
   if (state.mode === "firebase") {
     try { await ensureFirebaseAuth(); } catch (err) { /* demo fallback */ }
   }
-  if (state.mode === "firebase" && state.auth) {
+  if (state.mode === "firebase") {
+    if (!state.auth) {
+      try { await ensureFirebaseAuth(); } catch (err) { /* ignore */ }
+    }
+    if (!state.auth) {
+      gateError("تعذّر تحميل خدمة الدخول من Firebase. تحقق من الإنترنت ثم أعد المحاولة.");
+      return;
+    }
     const user = await currentAuthUser();
     if (user && await verifyAdminAccess()) {
       await watchAdminOrders();
@@ -5179,6 +5167,10 @@ function openAdminGate() {
   const emailWrap = $("#gateEmailWrap");
   const firebaseMode = state.mode === "firebase";
   if (emailWrap) emailWrap.hidden = !firebaseMode;
+  const gateHint = $("#gateHint");
+  const gateForgot = $("#gateForgot");
+  if (gateHint) gateHint.hidden = !firebaseMode;
+  if (gateForgot) gateForgot.hidden = !firebaseMode;
   if (email) {
     email.value = "";                 // no stored / visible admin email
     email.required = firebaseMode;
@@ -5212,7 +5204,45 @@ function authErrorMessage(err) {
   if (code === "auth/too-many-requests") return "محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.";
   if (code === "auth/network-request-failed") return "لا يوجد اتصال بالإنترنت.";
   if (code === "auth/weak-password") return "كلمة السر الجديدة ضعيفة. استعمل 6 أحرف على الأقل.";
+  if (code === "auth/invalid-email" || code === "auth/missing-email") return "بريد إلكتروني غير صالح.";
+  if (code === "auth/user-disabled") return "هذا الحساب معطّل في Firebase.";
+  if (code === "auth/operation-not-allowed") return "تسجيل الدخول بالبريد غير مفعّل. فعّل Email/Password من Firebase Console ← Authentication.";
+  if (code === "auth/email-already-in-use") return "هذا البريد مستعمل مسبقًا.";
   return "كلمة السر غير صحيحة. حاول مرة أخرى.";
+}
+
+async function gateAuthError(err, email) {
+  const code = err && err.code ? String(err.code) : "";
+  const badPass = ["auth/invalid-credential", "auth/invalid-login-credentials", "auth/wrong-password", "auth/user-not-found"];
+  if (badPass.includes(code)) {
+    let methods = null;
+    try { methods = await state.auth.fetchSignInMethodsForEmail(email); } catch (e) { /* ignore */ }
+    if (Array.isArray(methods) && methods.length === 0) {
+      return "لا يوجد حساب Firebase بهذا البريد. أنشئ الحساب من Firebase Console ← Authentication ← Users، أو استعمل البريد الصحيح.";
+    }
+    return "كلمة السر غير صحيحة. إن نسيت كلمة السر اضغط «نسيت كلمة السر؟» لاستعادتها.";
+  }
+  return authErrorMessage(err);
+}
+
+async function resetAdminPassword() {
+  const email = String(($("#gateEmail") && $("#gateEmail").value) || "").trim().toLowerCase();
+  if (!email) { gateError("اكتب بريد الإدارة أولًا ثم اضغط «نسيت كلمة السر؟»."); return; }
+  if (!state.auth) { try { await ensureFirebaseAuth(); } catch (e) { /* ignore */ } }
+  if (!state.auth) { gateError("تعذّر الاتصال بخدمة الدخول من Firebase. تحقق من الإنترنت ثم أعد المحاولة."); return; }
+  const btn = $("#gateForgot");
+  if (btn) btn.disabled = true;
+  try {
+    await state.auth.sendPasswordResetEmail(email);
+    const errBox = $("#gateErr");
+    errBox.style.color = "";
+    errBox.textContent = "إذا كان هذا البريد مسجلًا في Firebase، سيصلك رابط إعادة تعيين كلمة السر. تحقق من البريد الوارد والسبام.";
+    errBox.classList.add("on");
+  } catch (err) {
+    gateError(authErrorMessage(err));
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 
 async function submitGate(event) {
@@ -5236,7 +5266,7 @@ async function submitGate(event) {
       if (btn) btn.disabled = false;
       gateError(err && err.message === "not-admin"
         ? "هذا الحساب ليس حساب إدارة."
-        : authErrorMessage(err));
+        : await gateAuthError(err, email));
       return;
     }
     if (btn) btn.disabled = false;
@@ -6460,6 +6490,7 @@ function bindEvents() {
     }
 
     /* ------------------------------- admin ------------------------------- */
+    if (target.closest("#gateForgot")) { resetAdminPassword(); return; }
     if (target.closest("#gateCancel")) { closeAdminGate(); return; }
     if (target.closest("#aViewStore")) { closeAdmin(); return; }
     if (target.closest("#aSignOut")) { signOutAdmin(); return; }
