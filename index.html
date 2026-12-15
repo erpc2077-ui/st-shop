@@ -738,7 +738,38 @@ html:not([dir="rtl"]) .wa-help.show{opacity:1;visibility:visible;transform:trans
   flex:1;border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--cream);
   min-height:320px;
 }
-.pm-main img{width:100%;height:100%;object-fit:contain;aspect-ratio:1/1}
+.pm-main{position:relative}
+.pm-main img{width:100%;height:100%;object-fit:contain;aspect-ratio:1/1;cursor:zoom-in}
+.pm-zoom{
+  position:absolute;z-index:3;bottom:10px;inset-inline-end:10px;width:40px;height:40px;
+  display:grid;place-items:center;border:2px solid var(--ink);border-radius:10px;
+  background:var(--cream);color:var(--ink);box-shadow:2px 2px 0 var(--shadow-ink);cursor:pointer;
+  transition:background .15s,transform .15s;
+}
+.pm-zoom:hover{background:var(--pink);transform:scale(1.06)}
+.pm-zoom .ic{width:20px;height:20px}
+.lb{
+  position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;
+  background:rgba(12,10,8,.92);opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s;
+}
+.lb.on{opacity:1;visibility:visible}
+.lb__stage{width:100%;height:100%;overflow:auto;display:flex;align-items:center;justify-content:center;padding:56px 16px;-webkit-overflow-scrolling:touch}
+.lb__img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;user-select:none;-webkit-user-drag:none;border-radius:6px;background:var(--cream)}
+.lb.zoomed .lb__stage{display:block;padding:0;text-align:center}
+.lb.zoomed .lb__img{max-width:none;max-height:none;width:auto;height:auto;min-width:200%;cursor:zoom-out;border-radius:0}
+.lb__btn{
+  position:absolute;z-index:2;width:44px;height:44px;display:grid;place-items:center;
+  border:2px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(20,18,14,.7);color:#fff;
+  font-size:26px;line-height:1;cursor:pointer;transition:background .15s;
+}
+.lb__btn:hover{background:var(--primary)}
+.lb__btn .ic{width:20px;height:20px}
+.lb__close{top:12px;inset-inline-end:12px}
+.lb__prev{left:12px;top:50%;transform:translateY(-50%)}
+.lb__next{right:12px;top:50%;transform:translateY(-50%)}
+.lb__count{position:absolute;z-index:2;bottom:14px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;font-weight:700;background:rgba(20,18,14,.7);padding:4px 12px;border-radius:99px}
+.lb.zoomed .lb__prev,.lb.zoomed .lb__next,.lb.zoomed .lb__count{display:none}
+.lb[data-single="1"] .lb__prev,.lb[data-single="1"] .lb__next,.lb[data-single="1"] .lb__count{display:none}
 .pm-thumbs{display:flex;gap:8px;flex-wrap:wrap}
 .pm-thumb{
   width:58px;height:58px;padding:0;border:2px solid var(--ink);border-radius:9px;overflow:hidden;
@@ -761,6 +792,12 @@ html:not([dir="rtl"]) .wa-help.show{opacity:1;visibility:visible;transform:trans
 .pm-pill.out{background:var(--pink)}
 .pm-divider{height:2px;background:var(--ink);opacity:.15;margin:8px 0}
 .pm-note{font-size:12px;line-height:1.8;color:var(--muted)}
+.pm-desc{margin:2px 0 4px}
+.pm-desc__text{font-size:13.5px;line-height:1.9;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.pm-desc__text.open{display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible}
+.pm-desc__btn{margin-top:4px;padding:2px 0;background:none;border:0;cursor:pointer;font-weight:800;font-size:13px;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.pm-desc__btn[hidden]{display:none}
 .pm-buy{display:flex;gap:10px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
 .pm-buy .qty{height:46px;border-radius:11px}
 .pm-buy .qty button{width:38px;height:42px}
@@ -1680,6 +1717,7 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
   <symbol id="i-cart" viewBox="0 0 24 24"><path d="M6 7h12l1.4 13H4.6L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.465 3.488"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
@@ -1995,6 +2033,14 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
   <div class="drawer-foot" id="cartFoot"></div>
 </aside>
 
+<div class="lb" id="imgLightbox" aria-hidden="true" role="dialog" aria-modal="true">
+  <button class="lb__btn lb__close" type="button" data-lb-close aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button>
+  <button class="lb__btn lb__prev" type="button" data-lb-nav="left" aria-label="Previous">‹</button>
+  <button class="lb__btn lb__next" type="button" data-lb-nav="right" aria-label="Next">›</button>
+  <div class="lb__stage" id="lbStage"><img class="lb__img" id="lbImg" alt="" draggable="false" /></div>
+  <div class="lb__count" id="lbCount"></div>
+</div>
+
 <div class="modal" id="productModal" aria-hidden="true">
   <div class="modal-card product-modal" role="dialog" aria-modal="true" aria-label="Product">
     <button class="modal-close" type="button" data-close="productModal" aria-label="Close">×</button>
@@ -2275,6 +2321,7 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
         <div class="a-modal-body">
         <input type="hidden" id="aPId" />
         <div class="a-field"><label for="aPName">الاسم</label><input id="aPName" required /></div>
+        <div class="a-field"><label for="aPDesc">الوصف (اختياري)</label><textarea id="aPDesc" rows="4" maxlength="2000" placeholder="اكتب وصف المنتج: المواد، الأبعاد، المميزات…"></textarea></div>
         <div class="a-grid3">
           <div class="a-field"><label for="aPPrice">السعر (دج)</label><input id="aPPrice" type="number" min="0" step="50" required /></div>
           <div class="a-field"><label for="aPStock">المخزون</label><input id="aPStock" type="number" min="0" step="1" required /></div>
@@ -2777,6 +2824,9 @@ const I18N = {
     "product.quantity": "الكمية",
     "product.category": "التصنيف",
     "product.note": "توصيل لكل 58 ولاية والدفع عند الاستلام.",
+    "product.zoom": "تكبير الصورة",
+    "product.showMore": "عرض المزيد",
+    "product.showLess": "عرض أقل",
     "product.addToCart": "أضيفي للسلة",
     "product.buyNow": "اشتري الآن",
     "product.stock": "المخزون",
@@ -2926,6 +2976,9 @@ const I18N = {
     "product.quantity": "Quantity",
     "product.category": "Category",
     "product.note": "Delivery to all 58 wilayas, cash on delivery.",
+    "product.zoom": "Enlarge image",
+    "product.showMore": "Show more",
+    "product.showLess": "Show less",
     "product.addToCart": "Add to cart",
     "product.buyNow": "Buy now",
     "product.stock": "Stock",
@@ -3186,6 +3239,7 @@ function normalizeProduct(id, raw) {
   return {
     id: String(src.id || id),
     name: String(src.name || "").trim() || "منتج",
+    description: String(src.description || "").trim(),
     price,
     salePrice,
     stock: Math.max(0, Math.floor(Number(src.stock) || 0)),
@@ -4132,6 +4186,9 @@ function orderCode() {
 
 let pmQty = 1;
 let pmProductId = null;
+let pmImages = [];
+let pmImgIdx = 0;
+let lbIdx = 0;
 
 function settingsText(arKey, enKey) {
   if (LANG === "en") return state.settings[enKey] || state.settings[arKey] || "";
@@ -4541,11 +4598,15 @@ function openProductModal(id) {
   const sale = productSalePrice(product);
   const percent = productDiscountPercent(product);
   const images = (product.images && product.images.length) ? product.images : [FALLBACK_PRODUCT];
+  pmImages = images.slice();
+  pmImgIdx = 0;
   const body = $("#productModalBody");
   body.innerHTML = `
     <div class="pm-grid">
       <div class="pm-media">
-        <div class="pm-main"><img id="pmMainImg" src="${esc(imgSrc(images[0]))}" alt="${esc(productName(product))}" onerror="this.src='${FALLBACK_PRODUCT}'" /></div>
+        <div class="pm-main"><img id="pmMainImg" data-pm-zoom src="${esc(imgSrc(images[0]))}" alt="${esc(productName(product))}" onerror="this.src='${FALLBACK_PRODUCT}'" />
+          <button class="pm-zoom" type="button" data-pm-zoom aria-label="${esc(t("product.zoom"))}" title="${esc(t("product.zoom"))}"><svg class="ic"><use href="#i-zoom"/></svg></button>
+        </div>
         ${images.length > 1 ? `<div class="pm-thumbs">${images.map((src, i) => `
           <button class="pm-thumb ${i === 0 ? "on" : ""}" type="button" data-pm-thumb="${esc(src)}" aria-label="Image ${i + 1}">
             <img src="${esc(imgSrc(src))}" alt="" onerror="this.src='${FALLBACK_PRODUCT}'" />
@@ -4560,6 +4621,11 @@ function openProductModal(id) {
           <span class="pm-pill ${stock.cls === "out" ? "out" : stock.cls === "low" ? "low" : "ok"}">${esc(stock.text)}</span>
           <span class="pm-pill">${esc(t("strip.cod"))}</span>
         </div>
+        ${product.description ? `
+        <div class="pm-desc">
+          <p class="pm-desc__text" id="pmDescText">${esc(product.description)}</p>
+          <button class="pm-desc__btn" type="button" id="pmDescBtn" data-pm-desc hidden>${esc(t("product.showMore"))}</button>
+        </div>` : ""}
         <div class="pm-divider"></div>
         <p class="pm-note">${esc(t("product.note"))}</p>
         <div class="pm-buy">
@@ -4579,6 +4645,82 @@ function openProductModal(id) {
     </div>`;
   openModalEl("productModal");
   document.body.classList.add("locked");
+  pmInitDesc();
+}
+
+function lbShow(i) {
+  const n = pmImages.length;
+  if (!n) return;
+  lbIdx = (i + n) % n;
+  const lb = $("#imgLightbox");
+  lb.classList.remove("zoomed");
+  lb.setAttribute("data-single", n > 1 ? "0" : "1");
+  const img = $("#lbImg");
+  img.src = imgSrc(pmImages[lbIdx]);
+  img.onerror = () => { img.onerror = null; img.src = FALLBACK_PRODUCT; };
+  $("#lbCount").textContent = `${lbIdx + 1} / ${n}`;
+  const stage = $("#lbStage");
+  stage.scrollTop = 0; stage.scrollLeft = 0;
+}
+
+function openLightbox() {
+  if (!pmImages.length) return;
+  const lb = $("#imgLightbox");
+  lbShow(pmImgIdx);
+  lb.classList.add("on");
+  lb.setAttribute("aria-hidden", "false");
+}
+
+function closeLightbox() {
+  const lb = $("#imgLightbox");
+  lb.classList.remove("on", "zoomed");
+  lb.setAttribute("aria-hidden", "true");
+}
+
+function lbNav(dir) {
+  // dir: "left" / "right" screen side; in RTL the right side goes to the previous image
+  const rtl = document.documentElement.dir === "rtl";
+  const step = (dir === "right") === rtl ? -1 : 1;
+  lbShow(lbIdx + step);
+}
+
+function lbToggleZoom(event) {
+  const lb = $("#imgLightbox");
+  const stage = $("#lbStage");
+  const zoomed = lb.classList.toggle("zoomed");
+  if (zoomed) {
+    const rect = event.target.getBoundingClientRect();
+    const fx = rect.width ? (event.clientX - rect.left) / rect.width : .5;
+    const fy = rect.height ? (event.clientY - rect.top) / rect.height : .5;
+    requestAnimationFrame(() => {
+      stage.scrollLeft = Math.max(0, (stage.scrollWidth - stage.clientWidth) * fx);
+      stage.scrollTop = Math.max(0, (stage.scrollHeight - stage.clientHeight) * fy);
+    });
+  } else {
+    stage.scrollTop = 0; stage.scrollLeft = 0;
+  }
+}
+
+function pmInitDesc() {
+  const text = $("#pmDescText");
+  const btn = $("#pmDescBtn");
+  if (!text || !btn) return;
+  const check = () => {
+    if (text.classList.contains("open")) return;
+    btn.hidden = !(text.scrollHeight > text.clientHeight + 1);
+  };
+  check();
+  requestAnimationFrame(check);
+  setTimeout(check, 300);
+}
+
+function pmToggleDesc() {
+  const text = $("#pmDescText");
+  const btn = $("#pmDescBtn");
+  if (!text || !btn) return;
+  const open = text.classList.toggle("open");
+  btn.textContent = t(open ? "product.showLess" : "product.showMore");
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
 }
 
 function closeProductModal() {
@@ -5472,6 +5614,7 @@ function openProductEditor(id) {
   $("#aProdModalTitle").textContent = p ? "تعديل المنتج" : "منتج جديد";
   $("#aPId").value = p ? p.id : "";
   $("#aPName").value = p ? p.name : "";
+  $("#aPDesc").value = p ? (p.description || "") : "";
   $("#aPPrice").value = p ? p.price : "";
   $("#aPStock").value = p ? p.stock : "";
   const sale = p ? productSalePrice(p) : 0;
@@ -5546,6 +5689,7 @@ function saveProductForm(event) {
   const product = {
     id: existing ? existing.id : uid("p"),
     name,
+    description: $("#aPDesc").value.trim().slice(0, 2000),
     price,
     salePrice: hasDiscount ? salePrice : 0,
     stock,
@@ -6443,14 +6587,21 @@ function bindEvents() {
     const remove = target.closest("[data-cart-remove]");
     if (remove) { removeCartLine(remove.getAttribute("data-cart-remove")); return; }
 
+    if (target.closest("[data-pm-zoom]")) { openLightbox(); return; }
+    if (target.closest("[data-lb-close]")) { closeLightbox(); return; }
+    const lbNavBtn = target.closest("[data-lb-nav]");
+    if (lbNavBtn) { lbNav(lbNavBtn.getAttribute("data-lb-nav")); return; }
+    if (target.id === "lbImg") { lbToggleZoom(event); return; }
+    if (target.id === "imgLightbox" || target.id === "lbStage") { closeLightbox(); return; }
     const pmThumb = target.closest("[data-pm-thumb]");
     if (pmThumb) {
       const src = pmThumb.getAttribute("data-pm-thumb");
       const main = $("#pmMainImg");
       if (main) main.src = src;
-      $$(".pm-thumb").forEach((b) => b.classList.toggle("on", b === pmThumb));
+      $$(".pm-thumb").forEach((b, i) => { const on = b === pmThumb; b.classList.toggle("on", on); if (on) pmImgIdx = i; });
       return;
     }
+    if (target.closest("[data-pm-desc]")) { pmToggleDesc(); return; }
     const pmStep = target.closest("[data-pm-qty]");
     if (pmStep) { pmSetQty(Number(pmStep.getAttribute("data-pm-qty"))); return; }
     if (target.closest("#pmAdd")) {
@@ -6695,6 +6846,13 @@ function bindEvents() {
 
   /* ------------------------------- keyboard ----------------------------- */
   document.addEventListener("keydown", (event) => {
+    const lbOpen = $("#imgLightbox").classList.contains("on");
+    if (lbOpen) {
+      if (event.key === "Escape") { closeLightbox(); event.preventDefault(); }
+      else if (event.key === "ArrowLeft") lbNav("left");
+      else if (event.key === "ArrowRight") lbNav("right");
+      return;
+    }
     if (event.key !== "Escape") return;
     const openAdminModalEl = $(".a-modal.on");
     if (openAdminModalEl) {
