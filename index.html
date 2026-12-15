@@ -4351,6 +4351,9 @@ function productCard(product) {
     </article>`;
 }
 
+/* "آخر ما وصلنا" shows only the newest N products (state.products is sorted newest first). */
+const LATEST_COUNT = 4;
+
 function renderLatest() {
   const root = $("#latestGrid");
   if (!root) return;
@@ -4359,7 +4362,7 @@ function renderLatest() {
     root.innerHTML = `<div class="empty-inline" style="grid-column:1/-1"><b>${esc(t("latest.empty"))}</b><span>${esc(t("cat.emptySub"))}</span></div>`;
     return;
   }
-  root.innerHTML = list.map(productCard).join("");
+  root.innerHTML = list.slice(0, LATEST_COUNT).map(productCard).join("");
 }
 
 /* --------------------------------- bundles -------------------------------- */
