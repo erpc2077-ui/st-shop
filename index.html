@@ -8,6 +8,66 @@
 <meta name="description" content="ST SHOP | دفاتر أنمي وألعاب، سلاسل مفاتيح، بطاقات وعلب هدايا. توصيل لكل 58 ولاية والدفع عند الاستلام." />
 <meta name="color-scheme" content="light dark" />
 <script>try{if(localStorage.getItem("stshop.theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<script>
+/* ---- site guard: deters casual inspection (set PROTECT=false while you are developing) ---- */
+(function(){
+  var PROTECT = true;
+  if (!PROTECT) return;
+  var locked = false, opened = false;
+  var _log = console.log;
+
+  /* quiet the console so nothing about the site's internals is printed */
+  ["log","info","debug","warn","table","dir","trace"].forEach(function(k){ try { console[k] = function(){}; } catch(e){} });
+
+  function isField(el){ return el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName); }
+
+  /* right click + drag of media */
+  document.addEventListener("contextmenu", function(e){ if (!isField(e.target)) e.preventDefault(); }, true);
+  document.addEventListener("dragstart", function(e){ if (e.target && e.target.tagName === "IMG") e.preventDefault(); }, true);
+
+  /* shortcuts that open DevTools / view-source */
+  document.addEventListener("keydown", function(e){
+    var k = (e.key || "").toLowerCase(), mod = e.ctrlKey || e.metaKey;
+    var block =
+      e.keyCode === 123 ||                                             /* F12 */
+      (mod && e.shiftKey && ["i","j","c","k"].indexOf(k) > -1) ||      /* Ctrl/Cmd+Shift+I/J/C/K */
+      (e.metaKey && e.altKey && ["i","j","c","u"].indexOf(k) > -1) ||  /* Cmd+Opt+I/J/C/U (Mac) */
+      (mod && k === "u");                                              /* view-source */
+    if (block) { e.preventDefault(); e.stopPropagation(); return false; }
+  }, true);
+
+  function lock(){
+    if (locked) return;
+    locked = true;
+    try {
+      document.open();
+      document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ST SHOP</title></head><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#15110f;color:#fff;font-family:Tahoma,Arial,sans-serif;text-align:center;padding:24px"><div><div style="font-size:54px">🔒</div><h2 style="margin:10px 0 6px">الموقع محمي</h2><p style="opacity:.8;margin:0">أغلق أدوات المطوّر ثم أعد تحميل الصفحة.</p></div></body></html>');
+      document.close();
+    } catch(e) {}
+  }
+
+  /* DevTools detection: (1) a `debugger` statement stalls only while DevTools is open,
+     (2) the console formats a logged element's getter only while the console is open */
+  var probe = new Image();
+  try { Object.defineProperty(probe, "id", { get: function(){ opened = true; return ""; } }); } catch(e){}
+
+  function check(){
+    var t0 = performance.now();
+    try { (function(){}).constructor("debugger")(); } catch(e){}
+    var stalled = performance.now() - t0 > 120;
+    opened = false;
+    try { _log.call(console, probe); } catch(e){}
+    var open = stalled || opened;
+    if (open) lock();
+    else if (locked) location.reload();
+  }
+
+  setInterval(check, 1000);
+  window.addEventListener("focus", check);
+  window.addEventListener("resize", check);
+  check();
+})();
+</script>
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="ST SHOP" />
 <meta property="og:locale" content="ar_DZ" />
@@ -792,6 +852,22 @@ html:not([dir="rtl"]) .wa-help.show{opacity:1;visibility:visible;transform:trans
 .pm-pill.out{background:var(--pink)}
 .pm-divider{height:2px;background:var(--ink);opacity:.15;margin:8px 0}
 .pm-note{font-size:12px;line-height:1.8;color:var(--muted)}
+.cat-search{position:relative;max-width:560px;margin:0 auto 10px}
+.cat-search .input{width:100%;padding-inline-start:44px;padding-inline-end:42px;height:50px;border-radius:14px;font-size:15px}
+.cat-search__ic{position:absolute;top:50%;inset-inline-start:15px;transform:translateY(-50%);width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;color:var(--muted);pointer-events:none}
+.cat-search__clear{position:absolute;top:50%;inset-inline-end:10px;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:var(--pink);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.cat-search__clear[hidden]{display:none}
+.cat-search input[type=search]::-webkit-search-cancel-button{display:none}
+.cat-search__count{min-height:20px;margin:0 auto 14px;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+.pm-cprice{display:flex;flex-direction:column;gap:6px;margin:4px 0 2px}
+.pm-cprice label{font-weight:800;font-size:13.5px;color:var(--ink)}
+.pm-cprice__row{display:flex;align-items:center;gap:10px}
+.pm-cprice__row .input{max-width:190px;font-family:var(--font-latin);font-size:20px;font-weight:900;color:var(--primary)}
+.pm-cprice__row .input.is-bad{border-color:#d92d20}
+.pm-cprice__row span{font-weight:800;color:var(--muted)}
+.pm-cprice__hint{font-size:12px;color:var(--muted)}
+.pm-cprice__err{font-size:12px;font-weight:700;color:#d92d20}
+.pm-cprice__err[hidden]{display:none}
 .pm-desc{margin:2px 0 4px}
 .pm-desc__text{font-size:13.5px;line-height:1.9;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere;
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
@@ -2332,7 +2408,7 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
           <label for="aPSalePrice">السعر بعد الخصم (دج)</label>
           <input id="aPSalePrice" type="number" min="0" step="50" />
         </div>
-        <label class="a-check"><input type="checkbox" id="aPCustom" /> حسب الطلب (الزبون يكتب التصميم الذي يريده عند الطلب)</label>
+        <label class="a-check"><input type="checkbox" id="aPCustom" /> حسب الطلب (الزبون يكتب التصميم ويختار السعر بنفسه — الحد الأدنى 1000 دج)</label>
         <div class="a-field">
           <label>الصور</label>
           <div class="a-images" id="aPImages"></div>
@@ -2663,6 +2739,12 @@ function t(key, vars) {
   return out;
 }
 
+const CUSTOM_MIN_PRICE = 1000; // minimum price (DZD) a customer may pick for "custom design" products
+function customPriceOf(raw) {
+  const n = Math.floor(Number(raw));
+  return Number.isFinite(n) ? n : 0;
+}
+
 function money(value) {
   const n = Number(value) || 0;
   return `${n.toLocaleString("en-US")} ${LANG === "ar" ? "دج" : "DZD"}`;
@@ -2780,6 +2862,11 @@ const I18N = {
     "cat.go": "تسوقي القسم",
     "cat.empty": "لا توجد منتجات بعد",
     "cat.emptySub": "قريباً نضيفو منتجات جديدة. تابعينا على إنستغرام.",
+    "cat.search": "ابحثي في هذا التصنيف…",
+    "cat.searchClear": "مسح البحث",
+    "cat.noResults": "لا توجد نتائج مطابقة",
+    "cat.noResultsSub": "جرّبي كلمة أخرى أو امسحي البحث.",
+    "cat.resultCount": "{n} نتيجة",
     "cat.shopAll": "شوفي باقي المنتجات",
     "latest.kicker": "وصل حديثاً",
     "latest.title": "آخر ما وصلنا",
@@ -2825,6 +2912,10 @@ const I18N = {
     "product.category": "التصنيف",
     "product.note": "توصيل لكل 58 ولاية والدفع عند الاستلام.",
     "product.zoom": "تكبير الصورة",
+    "product.fromPrice": "ابتداءً من {p}",
+    "product.yourPrice": "اختاري السعر الذي يناسبك",
+    "product.minPrice": "الحد الأدنى {p}",
+    "product.errMinPrice": "السعر لا يمكن أن يقل عن {p}",
     "product.showMore": "عرض المزيد",
     "product.showLess": "عرض أقل",
     "product.addToCart": "أضيفي للسلة",
@@ -2932,6 +3023,11 @@ const I18N = {
     "cat.go": "Browse the section",
     "cat.empty": "No products yet",
     "cat.emptySub": "New products are coming soon. Follow us on Instagram.",
+    "cat.search": "Search in this category…",
+    "cat.searchClear": "Clear search",
+    "cat.noResults": "No matching products",
+    "cat.noResultsSub": "Try another word or clear the search.",
+    "cat.resultCount": "{n} results",
     "cat.shopAll": "See all products",
     "latest.kicker": "New in",
     "latest.title": "Latest arrivals",
@@ -2977,6 +3073,10 @@ const I18N = {
     "product.category": "Category",
     "product.note": "Delivery to all 58 wilayas, cash on delivery.",
     "product.zoom": "Enlarge image",
+    "product.fromPrice": "From {p}",
+    "product.yourPrice": "Choose your price",
+    "product.minPrice": "Minimum {p}",
+    "product.errMinPrice": "The price can't be lower than {p}",
     "product.showMore": "Show more",
     "product.showLess": "Show less",
     "product.addToCart": "Add to cart",
@@ -3194,7 +3294,9 @@ function loadCart() {
   if (!Array.isArray(raw)) return [];
   return raw.filter((row) => row && row.id).map((row) => ({
     id: String(row.id),
-    qty: Math.max(1, Math.min(99, Number(row.qty) || 1))
+    kind: row.kind === "bundle" ? "bundle" : "product",
+    qty: Math.max(1, Math.min(99, Number(row.qty) || 1)),
+    ...(row.price ? { price: customPriceOf(row.price) } : {})
   }));
 }
 function saveCart() {
@@ -4040,7 +4142,9 @@ function cartLines() {
     if (!product) return null;
     const qty = Math.min(row.qty, Math.max(0, product.stock));
     if (qty <= 0) return null;
-    const unitPrice = productEffectivePrice(product);
+    const unitPrice = product.custom
+      ? Math.max(CUSTOM_MIN_PRICE, customPriceOf(row.price) || productEffectivePrice(product))
+      : productEffectivePrice(product);
     return {
       kind: "product",
       id: product.id,
@@ -4344,7 +4448,7 @@ function productCard(product) {
         <span class="p-cat">${esc(categoryName(cat))}</span>
         <a class="p-name" href="#product/${esc(product.id)}">${esc(productName(product))}</a>
         <div class="p-foot">
-          <span class="p-price">${money(productEffectivePrice(product))}${sale ? ` <s class="p-was">${money(product.price)}</s>` : ""}</span>
+          <span class="p-price">${product.custom ? esc(t("product.fromPrice", { p: money(CUSTOM_MIN_PRICE) })) : `${money(productEffectivePrice(product))}${sale ? ` <s class="p-was">${money(product.price)}</s>` : ""}`}</span>
           <span class="p-stock ${stock.cls}">${esc(stock.text)}</span>
         </div>
       </div>
@@ -4553,6 +4657,7 @@ function renderRoute() {
     openBundleModal(decodeURIComponent(parts[1]));
     return;
   }
+  catSearchCat = "";
   showHome();
   if ($("#productModal").classList.contains("on")) closeModalEl("productModal");
   if ($("#bundleModal").classList.contains("on")) closeModalEl("bundleModal");
@@ -4562,12 +4667,53 @@ function renderRoute() {
   }
 }
 
+/* ---- category search ---- */
+let catSearchCat = "";
+let catSearchQuery = "";
+
+function normSearch(value) {
+  return String(value || "")
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function productMatchesSearch(product, query) {
+  const hay = normSearch(`${product.name} ${productName(product)} ${product.description || ""}`);
+  return query.split(" ").every((word) => hay.includes(word));
+}
+
+function renderCategoryGrid(catId) {
+  const grid = $("#catGrid");
+  const count = $("#catSearchCount");
+  if (!grid) return;
+  const all = state.products.filter((p) => p.categoryId === catId);
+  const q = normSearch(catSearchQuery);
+  const list = q ? all.filter((p) => productMatchesSearch(p, q)) : all;
+  if (list.length) {
+    grid.innerHTML = list.map(productCard).join("");
+  } else {
+    grid.innerHTML = `<div class="empty-inline" style="grid-column:1/-1"><b>${esc(t("cat.noResults"))}</b><span>${esc(t("cat.noResultsSub"))}</span></div>`;
+  }
+  if (count) count.textContent = q ? t("cat.resultCount", { n: list.length }) : "";
+  const clear = $("#catSearchClear");
+  if (clear) clear.hidden = !catSearchQuery;
+}
+
 function renderCategoryPage(id) {
   const cat = getCategory(id);
   const view = $("#categoryView");
   if (!cat) { location.hash = "#home"; return; }
   $("#homeView").hidden = true;
   view.hidden = false;
+  const sameCat = catSearchCat === cat.id;
+  if (!sameCat) { catSearchCat = cat.id; catSearchQuery = ""; }
+  const hadFocus = sameCat && document.activeElement && document.activeElement.id === "catSearchInput";
   const products = state.products.filter((p) => p.categoryId === cat.id);
   view.innerHTML = `
     <div class="wrap">
@@ -4576,7 +4722,13 @@ function renderCategoryPage(id) {
         ${catImgs(cat, "eager")}
       </div>
       ${products.length
-        ? `<div class="product-grid">${products.map(productCard).join("")}</div>`
+        ? `<div class="cat-search">
+             <svg class="ic cat-search__ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+             <input id="catSearchInput" class="input" type="search" enterkeyhint="search" autocomplete="off" placeholder="${esc(t("cat.search"))}" aria-label="${esc(t("cat.search"))}" value="${esc(catSearchQuery)}" />
+             <button class="cat-search__clear" id="catSearchClear" type="button" aria-label="${esc(t("cat.searchClear"))}" ${catSearchQuery ? "" : "hidden"}>×</button>
+           </div>
+           <div class="cat-search__count" id="catSearchCount" aria-live="polite"></div>
+           <div class="product-grid" id="catGrid"></div>`
         : `<div class="empty-state">
              <div class="empty-icon"><svg class="ic" style="width:26px;height:26px"><use href="#i-box"/></svg></div>
              <h2>${esc(t("cat.empty"))}</h2>
@@ -4587,7 +4739,27 @@ function renderCategoryPage(id) {
         <a class="btn btn-ghost" href="#categories">${esc(t("cat.kicker"))} <svg class="ic arrow" style="width:15px;height:15px"><use href="#i-arrow"/></svg></a>
       </div>
     </div>`;
-  window.scrollTo({ top: 0, behavior: "auto" });
+  if (products.length) {
+    renderCategoryGrid(cat.id);
+    const input = $("#catSearchInput");
+    const clear = $("#catSearchClear");
+    if (input) {
+      input.addEventListener("input", () => {
+        catSearchQuery = input.value;
+        renderCategoryGrid(cat.id);
+      });
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter") input.blur(); });
+      if (hadFocus) { input.focus(); const n = input.value.length; try { input.setSelectionRange(n, n); } catch (err) { /* ignore */ } }
+    }
+    if (clear) {
+      clear.addEventListener("click", () => {
+        catSearchQuery = "";
+        if (input) { input.value = ""; input.focus(); }
+        renderCategoryGrid(cat.id);
+      });
+    }
+  }
+  if (!sameCat) window.scrollTo({ top: 0, behavior: "auto" });
 }
 
 /* ----------------------------- product modal ------------------------------ */
@@ -4618,8 +4790,18 @@ function openProductModal(id) {
       <div class="pm-info">
         <span class="pm-cat">${esc(categoryName(cat))}</span>
         <h2 class="pm-name">${esc(productName(product))}</h2>
+        ${product.custom ? `
+        <div class="pm-cprice">
+          <label for="pmCustomPrice">${esc(t("product.yourPrice"))}</label>
+          <div class="pm-cprice__row">
+            <input id="pmCustomPrice" class="input" type="number" inputmode="numeric" min="${CUSTOM_MIN_PRICE}" step="50" value="${Math.max(CUSTOM_MIN_PRICE, Math.round(productEffectivePrice(product)))}" />
+            <span>${LANG === "ar" ? "دج" : "DZD"}</span>
+          </div>
+          <small class="pm-cprice__hint">${esc(t("product.minPrice", { p: money(CUSTOM_MIN_PRICE) }))}</small>
+          <small class="pm-cprice__err" id="pmCustomErr" hidden>${esc(t("product.errMinPrice", { p: money(CUSTOM_MIN_PRICE) }))}</small>
+        </div>` : `
         <div class="pm-price">${money(productEffectivePrice(product))}${sale ? ` <s class="pm-was">${money(product.price)}</s>` : ""}</div>
-        ${percent ? `<span class="pm-sale">${esc(t("discount.label", { p: percent }))}</span>` : ""}
+        ${percent ? `<span class="pm-sale">${esc(t("discount.label", { p: percent }))}</span>` : ""}`}
         <div class="pm-meta">
           <span class="pm-pill ${stock.cls === "out" ? "out" : stock.cls === "low" ? "low" : "ok"}">${esc(stock.text)}</span>
           <span class="pm-pill">${esc(t("strip.cod"))}</span>
@@ -4649,6 +4831,22 @@ function openProductModal(id) {
   openModalEl("productModal");
   document.body.classList.add("locked");
   pmInitDesc();
+}
+
+// Returns the price the customer typed for a custom product, or null (and shows the error) if invalid.
+function pmReadCustomPrice() {
+  const product = getProduct(pmProductId);
+  if (!product || !product.custom) return 0;
+  const input = $("#pmCustomPrice");
+  const err = $("#pmCustomErr");
+  const price = customPriceOf(input ? input.value : 0);
+  const ok = price >= CUSTOM_MIN_PRICE;
+  if (err) err.hidden = ok;
+  if (input) {
+    input.classList.toggle("is-bad", !ok);
+    if (!ok) { input.value = String(CUSTOM_MIN_PRICE); input.focus(); input.select(); }
+  }
+  return ok ? price : null;
 }
 
 function lbShow(i) {
@@ -4822,21 +5020,31 @@ function renderCart() {
     <button class="btn btn-ghost btn-sm" type="button" data-cart-continue>${esc(t("cart.continue"))}</button>`;
 }
 
-function addToCart(id, qty) {
+function addToCart(id, qty, customPrice) {
   const product = getProduct(id);
-  if (!product) return;
-  if (product.stock <= 0) { toast(t("product.out"), true); return; }
+  if (!product) return false;
+  if (product.stock <= 0) { toast(t("product.out"), true); return false; }
+  let price = 0;
+  if (product.custom) {
+    price = customPriceOf(customPrice);
+    if (price < CUSTOM_MIN_PRICE) {
+      toast(t("product.errMinPrice", { p: money(CUSTOM_MIN_PRICE) }), true);
+      return false;
+    }
+  }
   const want = Math.max(1, Math.floor(Number(qty) || 1));
   const row = state.cart.find((r) => r.kind !== "bundle" && r.id === id);
   if (row) {
-    if (row.qty >= product.stock) { toast(t("toast.stock"), true); return; }
+    if (row.qty >= product.stock) { toast(t("toast.stock"), true); return false; }
     row.qty = Math.min(product.stock, row.qty + want);
+    if (product.custom) row.price = price;
   } else {
-    state.cart.push({ id, kind: "product", qty: Math.min(product.stock, want) });
+    state.cart.push({ id, kind: "product", qty: Math.min(product.stock, want), ...(product.custom ? { price } : {}) });
   }
   saveCart();
   renderCart();
   toast(t("toast.added", { name: productName(product) }));
+  return true;
 }
 
 function addBundleToCart(id, qty) {
@@ -6573,7 +6781,10 @@ function bindEvents() {
     const addBtn = target.closest("[data-add]");
     if (addBtn) {
       event.preventDefault();
-      addToCart(addBtn.getAttribute("data-add"), 1);
+      const addId = addBtn.getAttribute("data-add");
+      const addProduct = getProduct(addId);
+      if (addProduct && addProduct.custom) { location.hash = `#product/${encodeURIComponent(addId)}`; return; }
+      addToCart(addId, 1);
       return;
     }
     const addBundleBtn = target.closest("[data-add-bundle]");
@@ -6608,15 +6819,21 @@ function bindEvents() {
     const pmStep = target.closest("[data-pm-qty]");
     if (pmStep) { pmSetQty(Number(pmStep.getAttribute("data-pm-qty"))); return; }
     if (target.closest("#pmAdd")) {
-      if (pmProductId) addToCart(pmProductId, pmQty);
-      closeProductModal();
+      if (pmProductId) {
+        const price = pmReadCustomPrice();
+        if (price === null) return;
+        if (addToCart(pmProductId, pmQty, price)) closeProductModal();
+      }
       return;
     }
     if (target.closest("#pmBuyNow")) {
       if (pmProductId) {
-        addToCart(pmProductId, pmQty);
-        closeProductModal();
-        openCheckout();
+        const price = pmReadCustomPrice();
+        if (price === null) return;
+        if (addToCart(pmProductId, pmQty, price)) {
+          closeProductModal();
+          openCheckout();
+        }
       }
       return;
     }
