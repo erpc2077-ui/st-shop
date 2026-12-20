@@ -852,6 +852,195 @@ html:not([dir="rtl"]) .wa-help.show{opacity:1;visibility:visible;transform:trans
 .pm-pill.out{background:var(--pink)}
 .pm-divider{height:2px;background:var(--ink);opacity:.15;margin:8px 0}
 .pm-note{font-size:12px;line-height:1.8;color:var(--muted)}
+/* ---- reviews page, about, whatsapp cat, video, pulse, smoothness ---- */
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.category-page:not([hidden]),.reviews-page:not([hidden]){animation:viewIn .42s cubic-bezier(.22,1,.36,1) both}
+.reviews-page .back-btn{margin-bottom:14px}
+.about-card{max-width:780px;margin:0 auto;text-align:center;background:var(--white);border:2.5px solid var(--ink);border-radius:22px;padding:34px 28px;box-shadow:6px 6px 0 var(--shadow-ink)}
+.about-text{margin-top:12px}
+.about-text p{font-size:15px;line-height:2;color:var(--ink-soft);white-space:pre-line;margin:0 0 6px}
+.reviews-page .review-more{display:flex;justify-content:center;margin-top:28px}
+.wa-float{z-index:1}
+.wa-cat{
+  position:absolute;
+  left:50%;
+  bottom:calc(100% - 10px);
+  width:136px;
+  height:148px;
+  margin-left:-68px;
+  pointer-events:none;
+  z-index:0;
+}
+.wa-cat__stage{
+  position:relative;
+  width:100%;
+  height:100%;
+}
+.wa-cat__peek{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  transform:translateY(100%);
+  opacity:0;
+  will-change:transform,opacity;
+}
+.wa-cat.is-enter .wa-cat__peek{
+  animation:waCatEnter 4.8s cubic-bezier(.22,1,.36,1) .2s both;
+}
+.wa-cat.is-peek .wa-cat__peek{
+  animation:waCatPeek 2.8s cubic-bezier(.22,1,.36,1) 0s both;
+}
+.wa-cat__img{
+  position:absolute;
+  left:50%;
+  bottom:-18px;
+  width:136px;
+  height:auto;
+  margin-left:-68px;
+  display:block;
+  transform-origin:50% 88%;
+  filter:drop-shadow(0 3px 0 rgba(29,23,18,.12));
+  user-select:none;
+}
+.wa-cat.is-enter .wa-cat__img,
+.wa-cat.is-peek .wa-cat__img{
+  animation:waCatWave 1.15s ease-in-out .9s infinite;
+}
+.wa-cat__fx{
+  position:absolute;
+  left:0; right:0; top:0;
+  height:50px;
+  pointer-events:none;
+}
+.wa-cat__float{
+  position:absolute;
+  left:0; top:26px;
+  width:14px; height:14px;
+  opacity:0;
+  transform:translateX(var(--fx-x)) translateY(0) scale(.4);
+}
+.wa-cat.is-enter .wa-cat__float{
+  animation:waCatFloat 1.5s ease-out calc(.7s + var(--fx-d)) both;
+}
+.wa-cat__float--heart::before{
+  content:"?";
+  display:block;
+  font-size:14px;
+  line-height:1;
+  color:#ff6fae;
+  text-shadow:0 1px 0 rgba(29,23,18,.12);
+}
+.wa-cat__float--star::before{
+  content:"?";
+  display:block;
+  font-size:15px;
+  line-height:1;
+  color:#ffd34f;
+  text-shadow:0 1px 0 rgba(29,23,18,.12);
+}
+.wa-cat__float:nth-child(3)::before{font-size:12px}
+.wa-cat__float:nth-child(4)::before{font-size:13px;color:#fff0a0}
+
+@keyframes waCatEnter{
+  0%   {transform:translateY(100%); opacity:0}
+  6%   {opacity:1}
+  14%  {transform:translateY(12%); opacity:1}
+  20%  {transform:translateY(16%); opacity:1}
+  24%  {transform:translateY(12%); opacity:1}
+  72%  {transform:translateY(12%); opacity:1}
+  82%  {transform:translateY(8%);  opacity:1}
+  90%  {transform:translateY(18%); opacity:1}
+  100% {transform:translateY(100%); opacity:0}
+}
+@keyframes waCatPeek{
+  0%   {transform:translateY(100%); opacity:0}
+  10%  {opacity:1}
+  22%  {transform:translateY(14%); opacity:1}
+  70%  {transform:translateY(14%); opacity:1}
+  86%  {transform:translateY(10%); opacity:1}
+  100% {transform:translateY(100%); opacity:0}
+}
+@keyframes waCatWave{
+  0%,100% {transform:rotate(0deg) translateY(0) scaleY(1)}
+  15%     {transform:rotate(-5deg) translateY(-1px) scaleY(1)}
+  30%     {transform:rotate(5deg)  translateY(-2px) scaleY(1)}
+  45%     {transform:rotate(-4deg) translateY(-1px) scaleY(1)}
+  60%     {transform:rotate(4deg)  translateY(-1px) scaleY(1)}
+  75%     {transform:rotate(0deg)  translateY(0) scaleY(1)}
+  88%     {transform:rotate(0deg)  translateY(0) scaleY(0.985)} /* subtle blink/bob */
+  94%     {transform:rotate(0deg)  translateY(0) scaleY(1)}
+}
+@keyframes waCatFloat{
+  0%   {opacity:0; transform:translateX(var(--fx-x)) translateY(8px) scale(.35)}
+  18%  {opacity:1; transform:translateX(var(--fx-x)) translateY(0) scale(1)}
+  100% {opacity:0; transform:translateX(calc(var(--fx-x) + 6px)) translateY(-28px) scale(.55)}
+}
+@keyframes waCatScrollPeek{
+  0%  {margin-bottom:0}
+  35% {margin-bottom:8px}
+  70% {margin-bottom:0}
+  100%{margin-bottom:0}
+}
+
+/* keep it away from the help bubble when bubble is shown */
+.dock.has-help .wa-cat{opacity:0;transition:opacity .2s ease}
+
+@media (max-width:640px){
+  .wa-cat{width:118px;height:132px;margin-left:-59px;bottom:calc(100% - 8px)}
+  .wa-cat__img{width:118px;margin-left:-59px;bottom:-16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .wa-cat__peek,.wa-cat__img,.wa-cat__float{animation:none!important}
+  .wa-cat{display:none}
+}
+.pm-video{margin-top:12px}
+.pm-video__btn{position:relative;width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:10px;border:2.5px solid var(--ink);border-radius:14px;background:var(--pink) center/cover no-repeat;color:var(--ink);font-weight:800;font-size:14px;cursor:pointer;box-shadow:3px 3px 0 var(--shadow-ink);overflow:hidden}
+.pm-video__btn.has-thumb{min-height:118px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.pm-video__btn.has-thumb::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.5))}
+.pm-video__btn>*{position:relative}
+.pm-video__play{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--primary);color:#fff;font-size:13px;padding-inline-start:2px}
+.pm-video__box{margin-top:10px;border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;width:100%}
+.pm-video__box[hidden]{display:none}
+.pm-video__box.is-vertical{aspect-ratio:9/16;max-height:72vh;width:min(100%,340px);margin-inline:auto}
+.pm-video__box iframe,.pm-video__box video{width:100%;height:100%;border:0;display:block}
+.modal.on .product-modal{animation:pmIn .5s cubic-bezier(.2,.9,.25,1.1) both}
+@keyframes pmIn{0%{opacity:0;transform:translateY(28px) scale(.96)}100%{opacity:1;transform:none}}
+@keyframes pmFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.modal.on .product-modal .pm-media{animation:pmFade .55s .08s ease both}
+.modal.on .product-modal .pm-info>*{animation:pmFade .5s ease both}
+.modal.on .product-modal .pm-info>*:nth-child(1){animation-delay:.12s}
+.modal.on .product-modal .pm-info>*:nth-child(2){animation-delay:.17s}
+.modal.on .product-modal .pm-info>*:nth-child(3){animation-delay:.22s}
+.modal.on .product-modal .pm-info>*:nth-child(4){animation-delay:.27s}
+.modal.on .product-modal .pm-info>*:nth-child(5){animation-delay:.32s}
+.modal.on .product-modal .pm-info>*:nth-child(n+6){animation-delay:.37s}
+#pmBuyNow:not(:disabled){animation:buyPulse 3s ease-in-out infinite}
+@keyframes buyPulse{
+  0%{box-shadow:4px 4px 0 var(--shadow-ink),0 0 0 0 rgba(255,92,138,.7)}
+  40%{box-shadow:4px 4px 0 var(--shadow-ink),0 0 0 16px rgba(255,92,138,0)}
+  100%{box-shadow:4px 4px 0 var(--shadow-ink),0 0 0 0 rgba(255,92,138,0)}
+}
+@media (prefers-reduced-motion:reduce){#pmBuyNow{animation:none!important}}
+a,button,[role="button"],input,select,textarea,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.p-card,.review-card{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s cubic-bezier(.22,1,.36,1)}
+.site-footer{content-visibility:auto;contain-intrinsic-size:auto 420px}
+.design-field{display:flex;flex-direction:column;gap:8px}
+.dz{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dz-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:2.5px solid var(--ink);border-radius:12px;background:var(--pink);color:var(--ink);font-weight:800;font-size:13px;cursor:pointer;box-shadow:3px 3px 0 var(--shadow-ink)}
+.dz-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.dz-count{font-size:12px;font-weight:800;color:var(--muted)}
+.dz-count.bad{color:#d92d20}
+.dz-count.busy::after{content:" …"}
+.dz-thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.dz-thumbs:empty{display:none}
+.dz-thumb{position:relative;width:62px;height:62px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--surface)}
+.dz-thumb img{width:100%;height:100%;object-fit:cover}
+.dz-thumb button{position:absolute;top:2px;inset-inline-end:2px;width:20px;height:20px;border:0;border-radius:50%;background:rgba(20,18,14,.8);color:#fff;font-size:14px;line-height:1;cursor:pointer}
+.dz-links{min-height:52px;font-size:13px}
+.dz-hint{font-size:11.5px;color:var(--muted)}
+.a-order-imgs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.a-order-img{width:74px;height:74px;padding:0;border:1px solid var(--a-line);border-radius:10px;overflow:hidden;background:#f1e8da;cursor:pointer}
+.a-order-img img{width:100%;height:100%;object-fit:cover;display:block}
 .cat-search{position:relative;max-width:560px;margin:0 auto 10px}
 .cat-search .input{width:100%;padding-inline-start:44px;padding-inline-end:42px;height:50px;border-radius:14px;font-size:15px}
 .cat-search__ic{position:absolute;top:50%;inset-inline-start:15px;transform:translateY(-50%);width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;color:var(--muted);pointer-events:none}
@@ -1979,7 +2168,7 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
         </div>
       </section>
 
-      <section class="section reviews" id="reviews">
+      <section class="section reviews" id="reviewsPreview">
         <div class="wrap">
           <div class="sec-head" style="justify-content:center;text-align:center">
             <div>
@@ -1990,10 +2179,44 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
           </div>
           <div class="review-grid" id="reviewGrid"></div>
           <div class="review-more">
+            <a class="btn btn-primary" id="reviewsAllBtn" href="#reviews">
+              <span data-i18n="reviews.all">عرض كل الآراء</span>
+              <svg class="ic arrow" style="width:15px;height:15px"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="category-page" id="categoryView" hidden></section>
+
+    <section class="reviews-page" id="reviewsView" hidden>
+      <div class="section" style="padding-bottom:24px">
+        <div class="wrap">
+          <a class="back-btn" href="#home"><svg class="ic arrow" style="width:16px;height:16px"><use href="#i-arrow"/></svg> <span data-i18n="common.back">رجوع</span></a>
+          <div class="sec-head" style="justify-content:center;text-align:center">
+            <div>
+              <span class="sec-kicker" data-i18n="reviews.kicker">آراء الزبائن</span>
+              <h2 class="sec-title" data-i18n="reviews.title">آراء الزبائن</h2>
+              <p class="sec-sub" data-i18n="reviews.sub">آراء وصور من زبائننا.</p>
+            </div>
+          </div>
+          <div class="review-grid" id="reviewPageGrid"></div>
+          <div class="review-more">
             <a class="btn btn-ig" href="https://instagram.com/st___shop_" target="_blank" rel="noopener" data-ig>
               <svg class="ic"><use href="#i-ig"/></svg>
               <span data-i18n="reviews.seeMore">شاهد المزيد على إنستغرام</span>
             </a>
+          </div>
+        </div>
+      </div>
+
+      <section class="section about" id="about">
+        <div class="wrap">
+          <div class="about-card">
+            <span class="sec-kicker" data-i18n="about.kicker">من نحن</span>
+            <h2 class="sec-title" id="aboutTitle">من نحن</h2>
+            <div class="about-text" id="aboutText"></div>
           </div>
         </div>
       </section>
@@ -2032,8 +2255,6 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
         </div>
       </section>
     </section>
-
-    <section class="category-page" id="categoryView" hidden></section>
   </main>
 
   <footer class="site-footer">
@@ -2045,7 +2266,7 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
             <span><b>ST SHOP</b><small>NOTEBOOKS &amp; GIFTS</small></span>
           </div>
           <p class="footer-tagline" id="footerTagline">قصتك القادمة تبدأ هنا</p>
-          <p class="footer-desc" data-i18n="footer.desc">دفاتر، سلاسل مفاتيح، بطاقات وعلب هدايا.</p>
+          <p class="footer-desc" id="footerDesc" data-i18n="footer.desc">دفاتر، سلاسل مفاتيح، بطاقات وعلب هدايا.</p>
         </div>
         <div class="footer-col footer-col--shop">
           <h4 data-i18n="footer.shop">المتجر</h4>
@@ -2059,6 +2280,7 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
           <h4 data-i18n="footer.help">المساعدة</h4>
           <ul>
             <li><a href="#reviews" data-i18n="footer.reviews">آراء الزبائن</a></li>
+            <li><a href="#about" data-i18n="footer.about">من نحن</a></li>
             <li><a href="#delivery" data-i18n="footer.delivery">التوصيل والدفع</a></li>
             <li><a href="#" data-wa-general data-i18n="footer.ask">اسألي عن طلبك</a></li>
           </ul>
@@ -2085,7 +2307,20 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
     </button>
     <div class="dock-wa">
-      <a class="wa-help" id="waHelp" href="#" target="_blank" rel="noopener" data-wa-general>
+            <div class="wa-cat" id="waCat" aria-hidden="true">
+        <div class="wa-cat__stage">
+          <div class="wa-cat__fx">
+            <span class="wa-cat__float wa-cat__float--heart" style="--fx-x:-8px;--fx-d:0s"></span>
+            <span class="wa-cat__float wa-cat__float--star"  style="--fx-x:18px;--fx-d:.15s"></span>
+            <span class="wa-cat__float wa-cat__float--heart" style="--fx-x:88px;--fx-d:.3s"></span>
+            <span class="wa-cat__float wa-cat__float--star"  style="--fx-x:112px;--fx-d:.45s"></span>
+          </div>
+          <div class="wa-cat__peek">
+            <img class="wa-cat__img" src="assets/brand/wa-cat.png" alt="" width="220" height="226" draggable="false">
+          </div>
+        </div>
+      </div>
+<a class="wa-help" id="waHelp" href="#" target="_blank" rel="noopener" data-wa-general>
         <span data-i18n="help.bubble">تحتاج مساعدة؟</span>
       </a>
       <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" data-wa-general>
@@ -2185,7 +2420,9 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
     <button type="button" data-sec="categories">التصنيفات</button>
     <button type="button" data-sec="reviews">آراء الزبائن</button>
     <button type="button" data-sec="orders">الطلبات<span class="a-tab-badge" id="aTabBadgeOrders" hidden></span></button>
-    <button type="button" data-sec="custom">طلبات حسب الطلب<span class="a-tab-badge" id="aTabBadgeCustom" hidden></span></button>
+    <button type="button" data-sec="custom">طلبات التصميم<span class="a-tab-badge" id="aTabBadgeCustom" hidden></span></button>
+    <button type="button" data-sec="orderlog">سجل الطلبات</button>
+    <button type="button" data-sec="info">المعلومات</button>
     <button type="button" data-sec="settings">الإعدادات</button>
   </div>
 
@@ -2287,7 +2524,7 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
 
     <section class="a-sec" id="a-sec-custom">
       <div class="a-sec-head">
-        <div><h2>طلبات حسب الطلب</h2></div>
+        <div><h2>طلبات التصميم</h2></div>
       </div>
       <div class="a-ofilters">
         <input type="search" id="aCOrderSearch" placeholder="بحث: الاسم، الهاتف، رقم الطلب، المنتج، الملاحظة…" />
@@ -2303,11 +2540,11 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
       <div class="a-orders" id="aCOrders"></div>
     </section>
 
-    <section class="a-sec" id="a-sec-settings">
+    <section class="a-sec" id="a-sec-info">
       <div class="a-sec-head">
-        <div><h2>الإعدادات</h2></div>
+        <div><h2>المعلومات</h2></div>
       </div>
-      <form class="a-settings" id="aSettingsForm">
+      <form class="a-settings" id="aInfoForm">
         <div class="a-panel">
           <h3>التواصل</h3>
           <div class="a-grid2">
@@ -2316,6 +2553,60 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
             <div class="a-field"><label for="aSEmail">البريد الإلكتروني</label><input id="aSEmail" type="email" placeholder="hello@stshop.dz" /></div>
           </div>
         </div>
+        <div class="a-panel">
+          <h3>التذييل ونصوص المتجر</h3>
+          <div class="a-field"><label for="aSTagAr">شعار التذييل</label><input id="aSTagAr" /></div>
+          <div class="a-field"><label for="aSFooterDesc">وصف المتجر في التذييل</label><textarea id="aSFooterDesc" rows="2" placeholder="دفاتر، سلاسل مفاتيح، بطاقات وعلب هدايا."></textarea></div>
+          <div class="a-field"><label for="aSDelAr">ملاحظة التوصيل</label><input id="aSDelAr" /></div>
+        </div>
+        <div class="a-panel">
+          <h3>من نحن</h3>
+          <p class="a-hint">يظهر في صفحة آراء الزبائن أسفل الآراء. اترك النص فارغًا لإخفاء القسم.</p>
+          <div class="a-field"><label for="aSAboutTitle">العنوان</label><input id="aSAboutTitle" placeholder="من نحن" /></div>
+          <div class="a-field"><label for="aSAboutAr">النص</label><textarea id="aSAboutAr" rows="6"></textarea></div>
+        </div>
+        <div class="a-panel">
+          <h3>سياسات الشحن والتوصيل والدفع</h3>
+          <div class="a-field">
+            <label for="aSPolShipAr">سياسة الشحن</label>
+            <textarea id="aSPolShipAr" rows="3"></textarea>
+          </div>
+          <div class="a-field">
+            <label for="aSPolDelivAr">سياسة التوصيل</label>
+            <textarea id="aSPolDelivAr" rows="3"></textarea>
+          </div>
+          <div class="a-field">
+            <label for="aSPolPayAr">سياسة الدفع</label>
+            <textarea id="aSPolPayAr" rows="3"></textarea>
+          </div>
+          <div class="a-field">
+            <label for="aSPolPrivAr">سياسة الخصوصية</label>
+            <textarea id="aSPolPrivAr" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="a-form-foot">
+          <button class="a-btn a-btn-hot" type="submit">حفظ المعلومات</button>
+          <span class="a-hint" id="aInfoMsg"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="a-sec" id="a-sec-orderlog">
+      <div class="a-sec-head">
+        <div><h2>سجل الطلبات</h2><p class="a-hint">أي طلب تحذفه يُحفظ هنا مع وقت الحذف، ويمكنك استرجاعه أو حذفه نهائيًا.</p></div>
+        <span class="a-hint" id="aLogCount"></span>
+      </div>
+      <div class="a-ofilters">
+        <input type="search" id="aLogSearch" placeholder="بحث في السجل: الاسم، الهاتف، رقم الطلب…" />
+      </div>
+      <div class="a-orders" id="aOrderLog"></div>
+    </section>
+
+    <section class="a-sec" id="a-sec-settings">
+      <div class="a-sec-head">
+        <div><h2>الإعدادات</h2></div>
+      </div>
+      <form class="a-settings" id="aSettingsForm">
         <div class="a-panel">
           <h3>الواجهة الرئيسية</h3>
           <div class="a-langswitch" role="tablist">
@@ -2341,30 +2632,6 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
               <label for="aSHeroLeadEn">الفقرة</label>
               <textarea id="aSHeroLeadEn" rows="4"></textarea>
             </div>
-          </div>
-        </div>
-        <div class="a-panel">
-          <h3>نصوص المتجر</h3>
-          <div class="a-field"><label for="aSTagAr">شعار التذييل</label><input id="aSTagAr" /></div>
-          <div class="a-field"><label for="aSDelAr">ملاحظة التوصيل</label><input id="aSDelAr" /></div>
-        </div>
-        <div class="a-panel">
-          <h3>التوصيل والدفع</h3>
-          <div class="a-field">
-            <label for="aSPolShipAr">سياسة الشحن</label>
-            <textarea id="aSPolShipAr" rows="3"></textarea>
-          </div>
-          <div class="a-field">
-            <label for="aSPolDelivAr">سياسة التوصيل</label>
-            <textarea id="aSPolDelivAr" rows="3"></textarea>
-          </div>
-          <div class="a-field">
-            <label for="aSPolPayAr">سياسة الدفع</label>
-            <textarea id="aSPolPayAr" rows="3"></textarea>
-          </div>
-          <div class="a-field">
-            <label for="aSPolPrivAr">سياسة الخصوصية</label>
-            <textarea id="aSPolPrivAr" rows="3"></textarea>
           </div>
         </div>
         <div class="a-form-foot">
@@ -2398,6 +2665,7 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
         <input type="hidden" id="aPId" />
         <div class="a-field"><label for="aPName">الاسم</label><input id="aPName" required /></div>
         <div class="a-field"><label for="aPDesc">الوصف (اختياري)</label><textarea id="aPDesc" rows="4" maxlength="2000" placeholder="اكتب وصف المنتج: المواد، الأبعاد، المميزات…"></textarea></div>
+        <div class="a-field"><label for="aPVideo">رابط فيديو المنتج (اختياري)</label><input id="aPVideo" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…  أو تيك توك / إنستغرام / ملف mp4" /><small class="a-hint">يظهر للزبون زر «شاهد فيديو المنتج» داخل صفحة المنتج.</small></div>
         <div class="a-grid3">
           <div class="a-field"><label for="aPPrice">السعر (دج)</label><input id="aPPrice" type="number" min="0" step="50" required /></div>
           <div class="a-field"><label for="aPStock">المخزون</label><input id="aPStock" type="number" min="0" step="1" required /></div>
@@ -2408,7 +2676,7 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
           <label for="aPSalePrice">السعر بعد الخصم (دج)</label>
           <input id="aPSalePrice" type="number" min="0" step="50" />
         </div>
-        <label class="a-check"><input type="checkbox" id="aPCustom" /> حسب الطلب (الزبون يكتب التصميم ويختار السعر بنفسه — الحد الأدنى 1000 دج)</label>
+        <label class="a-check"><input type="checkbox" id="aPCustom" /> حسب التصميم (أي طلب لهذا المنتج يذهب إلى «طلبات التصميم»؛ الزبون يكتب التصميم ويرفع حتى 7 صور أو روابط ويختار السعر — الحد الأدنى 1000 دج)</label>
         <div class="a-field">
           <label>الصور</label>
           <div class="a-images" id="aPImages"></div>
@@ -2555,8 +2823,22 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
   var controlled = hasSW && !!navigator.serviceWorker.controller;
 
   if (hasSW) {
+    var hadController = !!navigator.serviceWorker.controller;
+    var reloadedForUpdate = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      // a newer version of the site took over: reload once so the visitor sees it
+      var adm = document.getElementById("adminRoot");
+      if (!hadController || reloadedForUpdate || (adm && !adm.hidden)) return;
+      reloadedForUpdate = true;
+      location.reload();
+    });
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("./sw.js?v=37", { scope: "./" }).catch(function () {});
+      navigator.serviceWorker.register("./sw.js?v=38", { scope: "./", updateViaCache: "none" }).then(function (reg) {
+        try { reg.update(); } catch (e) {}
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") { try { reg.update(); } catch (e) {} }
+        });
+      }).catch(function () {});
     });
     if (clear) {
       navigator.serviceWorker.ready.then(function (reg) {
@@ -2780,6 +3062,7 @@ function openModalEl(id) {
 function closeModalEl(id) {
   const el = document.getElementById(id);
   if (!el) return;
+  if (id === "productModal" && typeof pmStopVideo === "function") pmStopVideo();
   el.classList.remove("on");
   el.setAttribute("aria-hidden", "true");
   if (!document.querySelector(".modal.on, .gate.on") && !$("#cartDrawer").classList.contains("open")) {
@@ -2842,6 +3125,12 @@ const I18N = {
     "reviews.sub": "آراء وصور من زبائننا.",
     "reviews.empty": "ما وصلتنا آراء بعد.",
     "reviews.seeMore": "شاهد المزيد على إنستغرام",
+    "reviews.all": "عرض كل الآراء",
+    "about.kicker": "من نحن",
+    "about.title": "من نحن",
+    "footer.about": "من نحن",
+    "product.watchVideo": "شاهد فيديو المنتج",
+    "product.hideVideo": "إخفاء الفيديو",
     "reviews.verified": "زبون ST SHOP",
     "help.bubble": "تحتاج مساعدة؟",
     "ig.follow": "تابعينا على إنستغرام",
@@ -2951,6 +3240,14 @@ const I18N = {
     "checkout.design": "التصميم المطلوب",
     "checkout.designPh": "اكتبي التصميم اللي تحبيه: الشكل، الألوان، الاسم أو النص، الصورة…",
     "checkout.errDesign": "اكتبي التصميم المطلوب لـ {name}.",
+    "checkout.designUpload": "ارفعي صورة من جهازك",
+    "checkout.designLinks": "أو ضعي رابط صورة (أو عدة روابط، كل رابط في سطر)",
+    "checkout.designMax": "الحد الأقصى 7 صور (المرفوعة + الروابط).",
+    "checkout.errImgCount": "الحد الأقصى 7 صور (المرفوعة + الروابط).",
+    "checkout.errImgLink": "أحد روابط الصور غير صحيح، يجب أن يبدأ بـ https://",
+    "checkout.errImgType": "الملف المختار ليس صورة.",
+    "checkout.errImgBig": "الصورة كبيرة جدًا، جرّبي صورة أصغر.",
+    "checkout.uploading": "انتظري حتى ينتهي رفع الصور…",
     "checkout.delivery": "طريقة التوصيل",
     "checkout.deliveryHome": "توصيل للمنزل",
     "checkout.deliveryDesk": "توصيل للمكتب",
@@ -3003,6 +3300,12 @@ const I18N = {
     "reviews.sub": "Photos and words from our customers.",
     "reviews.empty": "No reviews yet.",
     "reviews.seeMore": "See more on Instagram",
+    "reviews.all": "See all reviews",
+    "about.kicker": "About us",
+    "about.title": "About us",
+    "footer.about": "About us",
+    "product.watchVideo": "Watch product video",
+    "product.hideVideo": "Hide video",
     "reviews.verified": "ST SHOP customer",
     "help.bubble": "Need help?",
     "ig.follow": "Follow us on Instagram",
@@ -3112,6 +3415,14 @@ const I18N = {
     "checkout.design": "Your custom design",
     "checkout.designPh": "Describe the design you want: shape, colours, name or text, image…",
     "checkout.errDesign": "Please describe the design you want for {name}.",
+    "checkout.designUpload": "Upload a picture from your device",
+    "checkout.designLinks": "Or paste an image link (or several, one per line)",
+    "checkout.designMax": "Up to 7 images (uploaded + links).",
+    "checkout.errImgCount": "Up to 7 images are allowed (uploaded + links).",
+    "checkout.errImgLink": "One of the image links is invalid. It must start with https://",
+    "checkout.errImgType": "The selected file is not an image.",
+    "checkout.errImgBig": "The image is too large, try a smaller one.",
+    "checkout.uploading": "Please wait until the images finish uploading…",
     "checkout.delivery": "Delivery method",
     "checkout.deliveryHome": "Home delivery",
     "checkout.deliveryDesk": "Desk pickup",
@@ -3225,7 +3536,13 @@ const DEFAULT_SETTINGS = {
   paymentAr: "الدفع عند الاستلام، تدفعين فقط لما توصلك الطلبية.",
   paymentEn: "Cash on delivery — you pay only when your order arrives.",
   privacyAr: "نحترم خصوصيتك. بياناتك تُستخدم فقط لتجهيز طلبك والتواصل معك، ولا تُشارك مع أي طرف ثالث.",
-  privacyEn: "We respect your privacy. Your data is used only to prepare your order and contact you, and is never shared with third parties."
+  privacyEn: "We respect your privacy. Your data is used only to prepare your order and contact you, and is never shared with third parties.",
+  footerDescAr: "",
+  footerDescEn: "",
+  aboutTitleAr: "من نحن",
+  aboutTitleEn: "About us",
+  aboutAr: "ST SHOP متجر جزائري متخصص في الدفاتر وسلاسل المفاتيح والبطاقات وعلب الهدايا.\nنجهّز كل طلب بعناية ونوصّله لباب دارك في 58 ولاية، والدفع عند الاستلام.",
+  aboutEn: "ST SHOP is an Algerian store for notebooks, keychains, cards and gift boxes.\nWe prepare every order with care and deliver to your door in all 58 wilayas, cash on delivery."
 };
 
 /* -------------------------------- seeds ---------------------------------- */
@@ -3267,6 +3584,7 @@ const state = {
   bundles: [],
   reviews: [],
   orders: [],
+  orderLog: [],
   settings: Object.assign({}, DEFAULT_SETTINGS),
   cart: [],
   db: null
@@ -3342,6 +3660,7 @@ function normalizeProduct(id, raw) {
     id: String(src.id || id),
     name: String(src.name || "").trim() || "منتج",
     description: String(src.description || "").trim(),
+    video: String(src.video || "").trim().slice(0, 500),
     price,
     salePrice,
     stock: Math.max(0, Math.floor(Number(src.stock) || 0)),
@@ -3390,6 +3709,7 @@ function normalizeOrder(id, raw) {
     qty: Math.max(1, Math.floor(Number(it.qty) || 1)),
     image: String(it.image || "").trim() || FALLBACK_PRODUCT,
     design: String(it.design || "").slice(0, 600),
+    images: asArray(it.images).map((x) => String(x || "").trim()).filter((x) => /^(https?:\/\/|data:image\/)/i.test(x)).slice(0, 7),
     products: asArray(it.products).map((row) => ({
       id: String((row && row.id) || ""),
       qty: Math.max(1, Math.floor(Number(row && row.qty) || 1))
@@ -3417,8 +3737,17 @@ function normalizeOrder(id, raw) {
     total: Math.max(0, Number(src.total) || subtotal + deliveryFee),
     status: String(src.status || "new"),
     createdAt: Number(src.createdAt) || Date.now(),
-    restored: !!src.restored
+    restored: !!src.restored,
+    deleted: !!src.deleted,
+    deletedAt: Number(src.deletedAt) || 0
   };
+}
+
+function setOrdersFrom(raw) {
+  const all = asArray(raw).map((o) => normalizeOrder(o && o.id, o))
+    .sort((a, b) => b.createdAt - a.createdAt);
+  state.orders = all.filter((o) => !o.deleted);
+  state.orderLog = all.filter((o) => o.deleted).sort((a, b) => (b.deletedAt || 0) - (a.deletedAt || 0));
 }
 
 function applyData(raw) {
@@ -3431,8 +3760,7 @@ function applyData(raw) {
     .sort((a, b) => b.createdAt - a.createdAt);
   state.reviews = asArray(src.reviews).map((r) => normalizeReview(r && r.id, r))
     .sort((a, b) => b.createdAt - a.createdAt);
-  state.orders = asArray(src.orders).map((o) => normalizeOrder(o && o.id, o))
-    .sort((a, b) => b.createdAt - a.createdAt);
+  setOrdersFrom(src.orders);
   state.settings = Object.assign({}, DEFAULT_SETTINGS, src.settings || {});
   state.ready = true;
 }
@@ -3443,7 +3771,7 @@ function snapshot() {
     products: state.products,
     bundles: state.bundles,
     reviews: state.reviews,
-    orders: state.orders,
+    orders: state.orders.concat(state.orderLog || []),
     settings: state.settings
   };
 }
@@ -3506,6 +3834,38 @@ function loadScript(src) {
 
 const PUBLIC_NODES = ["categories", "products", "bundles", "reviews", "settings"];
 
+/* batch several database updates into one repaint, and save the local copy once things settle */
+let renderQueued = false;
+function scheduleRenderAll() {
+  if (renderQueued) return;
+  renderQueued = true;
+  requestAnimationFrame(() => { renderQueued = false; renderAll(); });
+}
+let saveDemoTimer = null;
+function scheduleSaveDemo() {
+  clearTimeout(saveDemoTimer);
+  saveDemoTimer = setTimeout(saveDemo, 900);
+}
+
+/* always show the newest products: re-read the catalog whenever the visitor comes back to the page */
+let lastCatalogSync = Date.now();
+async function refreshCatalogNow() {
+  if (state.mode !== "firebase" || !state.db) return;
+  if (Date.now() - lastCatalogSync < 15000) return;
+  lastCatalogSync = Date.now();
+  try {
+    await Promise.all(PUBLIC_NODES.map(async (key) => {
+      const snap = await state.db.ref(dbPath(key)).once("value");
+      applyRemoteNode(key, snap.val());
+    }));
+    scheduleRenderAll();
+    scheduleSaveDemo();
+  } catch (err) { /* offline: keep what is on screen */ }
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refreshCatalogNow(); });
+window.addEventListener("pageshow", (e) => { if (e.persisted) { lastCatalogSync = 0; refreshCatalogNow(); } });
+window.addEventListener("online", () => { lastCatalogSync = 0; refreshCatalogNow(); });
+
 function applyRemoteNode(key, val) {
   if (key === "categories") {
     state.categories = asArray(val).map((c) => normalizeCategory(c && c.id, c))
@@ -3561,8 +3921,8 @@ async function initFirebase() {
   PUBLIC_NODES.forEach((key) => {
     state.db.ref(dbPath(key)).on("value", (snap) => {
       applyRemoteNode(key, snap.val());
-      renderAll();
-      saveDemo();
+      scheduleRenderAll();
+      scheduleSaveDemo();
     });
   });
 }
@@ -3576,9 +3936,8 @@ function watchAdminOrders() {
     const ref = state.db.ref(dbPath("orders"));
     state.ordersRef = ref;
     ref.on("value", (snap) => {
-      state.orders = asArray(snap.val()).map((o) => normalizeOrder(o && o.id, o))
-        .sort((a, b) => b.createdAt - a.createdAt);
-      if (!first) renderAdminAll(); else renderAdminOrders();
+      setOrdersFrom(snap.val());
+      if (!first) renderAdminAll(); else { renderAdminOrders(); renderOrderLog(); }
       first = false;
       resolve();
     }, (err) => {
@@ -3597,6 +3956,7 @@ function unwatchAdminOrders() {
   }
   ordersWatchStarted = false;
   state.orders = [];
+  state.orderLog = [];
 }
 
 let authPromise = null;
@@ -3959,14 +4319,58 @@ async function updateOrderRecord(order) {
   renderAll();
 }
 
+// Deleting an order keeps a record of it (the "سجل الطلبات" tab). The order stays in
+// the database flagged as deleted, and is hidden from the normal lists.
+// Returns true when the record was kept, false if the database refused the log fields.
 async function deleteOrderRecord(order) {
+  order.deleted = true;
+  order.deletedAt = Date.now();
   state.orders = state.orders.filter((o) => o.id !== order.id);
+  state.orderLog = [order].concat((state.orderLog || []).filter((o) => o.id !== order.id));
+  let logged = true;
   if (state.mode === "firebase") {
     const updates = {};
-    updates[`${DB_ROOT}/orders/${order.id}`] = null;
+    updates[`${DB_ROOT}/orders/${order.id}/deleted`] = true;
+    updates[`${DB_ROOT}/orders/${order.id}/deletedAt`] = order.deletedAt;
+    updates[`${DB_ROOT}/orders/${order.id}/restored`] = !!order.restored;
+    state.products.forEach((p) => { updates[`${DB_ROOT}/products/${p.id}/stock`] = p.stock; });
+    try {
+      await state.db.ref().update(updates);
+    } catch (err) {
+      // the database rules refused the log fields: fall back to a real delete so deleting still works
+      logged = false;
+      state.orderLog = state.orderLog.filter((o) => o.id !== order.id);
+      const hard = {};
+      hard[`${DB_ROOT}/orders/${order.id}`] = null;
+      state.products.forEach((p) => { hard[`${DB_ROOT}/products/${p.id}/stock`] = p.stock; });
+      await state.db.ref().update(hard);
+    }
+  } else saveDemo();
+  renderAll();
+  return logged;
+}
+
+async function restoreLoggedOrderRecord(order) {
+  if (order.restored && order.status !== "cancelled") unreserveOrderStock(order);
+  order.deleted = false;
+  order.deletedAt = 0;
+  state.orderLog = (state.orderLog || []).filter((o) => o.id !== order.id);
+  state.orders = [order].concat(state.orders.filter((o) => o.id !== order.id)).sort((a, b) => b.createdAt - a.createdAt);
+  if (state.mode === "firebase") {
+    const updates = {};
+    updates[`${DB_ROOT}/orders/${order.id}/deleted`] = null;
+    updates[`${DB_ROOT}/orders/${order.id}/deletedAt`] = null;
+    updates[`${DB_ROOT}/orders/${order.id}/restored`] = !!order.restored;
     state.products.forEach((p) => { updates[`${DB_ROOT}/products/${p.id}/stock`] = p.stock; });
     await state.db.ref().update(updates);
   } else saveDemo();
+  renderAll();
+}
+
+async function purgeLoggedOrderRecord(order) {
+  state.orderLog = (state.orderLog || []).filter((o) => o.id !== order.id);
+  if (state.mode === "firebase") await removeRemote(`orders/${order.id}`);
+  else saveDemo();
   renderAll();
 }
 
@@ -4362,6 +4766,19 @@ function applySettings() {
   const tagline = $("#footerTagline");
   if (tagline) tagline.textContent = settingsText("taglineAr", "taglineEn") || t("footer.tag");
 
+  const footerDesc = $("#footerDesc");
+  if (footerDesc) footerDesc.textContent = settingsText("footerDescAr", "footerDescEn").trim() || t("footer.desc");
+
+  const aboutSec = $("#about");
+  if (aboutSec) {
+    const aboutRaw = settingsText("aboutAr", "aboutEn").trim();
+    const aboutTitle = $("#aboutTitle");
+    if (aboutTitle) aboutTitle.textContent = settingsText("aboutTitleAr", "aboutTitleEn").trim() || t("about.title");
+    const aboutBody = $("#aboutText");
+    if (aboutBody) aboutBody.innerHTML = aboutRaw.split(/\r?\n+/).filter((line) => line.trim()).map((line) => `<p>${esc(line)}</p>`).join("");
+    aboutSec.hidden = !aboutRaw;
+  }
+
   const policies = [
     ["shipping", "shippingAr", "shippingEn"],
     ["delivery", "deliveryPolicyAr", "deliveryPolicyEn"],
@@ -4589,15 +5006,10 @@ function reviewStars(rating) {
   return "★".repeat(n) + "☆".repeat(5 - n);
 }
 
-function renderReviews() {
-  const root = $("#reviewGrid");
-  if (!root) return;
-  const list = state.reviews.filter((r) => r.visible !== false);
-  if (!list.length) {
-    root.innerHTML = `<div class="empty-inline review-empty"><b>${esc(t("reviews.empty"))}</b></div>`;
-    return;
-  }
-  root.innerHTML = list.map((r) => `
+const REVIEW_PREVIEW = 4; // how many reviews the home page shows before "see all"
+
+function reviewCardHtml(r) {
+  return `
     <button class="review-card" type="button" data-review="${esc(r.id)}" aria-label="${esc(r.name)}">
       <span class="review-shot">
         <img src="${esc(imgSrc(r.image || FALLBACK_REVIEW))}" alt="${esc(r.name)}" width="300" height="400" loading="lazy" decoding="async" onerror="this.src='${FALLBACK_REVIEW}'" />
@@ -4609,7 +5021,18 @@ function renderReviews() {
         </span>
         <span class="review-text">${esc(r.text)}</span>
       </span>
-    </button>`).join("");
+    </button>`;
+}
+
+function renderReviews() {
+  const list = state.reviews.filter((r) => r.visible !== false);
+  const empty = `<div class="empty-inline review-empty"><b>${esc(t("reviews.empty"))}</b></div>`;
+  const preview = $("#reviewGrid");
+  if (preview) preview.innerHTML = list.length ? list.slice(0, REVIEW_PREVIEW).map(reviewCardHtml).join("") : empty;
+  const page = $("#reviewPageGrid");
+  if (page) page.innerHTML = list.length ? list.map(reviewCardHtml).join("") : empty;
+  const allBtn = $("#reviewsAllBtn");
+  if (allBtn) allBtn.hidden = !list.length;
 }
 
 function openReviewModal(id) {
@@ -4634,27 +5057,59 @@ function openReviewModal(id) {
 }
 
 /* --------------------------------- router --------------------------------- */
+let reviewsAnchorShown = null;
 function showHome() {
   $("#homeView").hidden = false;
   $("#categoryView").hidden = true;
   $("#categoryView").innerHTML = "";
+  const rv = $("#reviewsView");
+  if (rv) rv.hidden = true;
+  reviewsAnchorShown = null;
 }
 
+function showReviewsPage(anchor) {
+  $("#homeView").hidden = true;
+  const cv = $("#categoryView");
+  cv.hidden = true;
+  cv.innerHTML = "";
+  const rv = $("#reviewsView");
+  const wasHidden = rv.hidden;
+  rv.hidden = false;
+  catSearchCat = "";
+  if ($("#productModal").classList.contains("on")) closeModalEl("productModal");
+  if ($("#bundleModal").classList.contains("on")) closeModalEl("bundleModal");
+  $$(".main-nav a").forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#reviews"));
+  if (!wasHidden && reviewsAnchorShown === anchor) return; // just a data refresh: do not scroll
+  reviewsAnchorShown = anchor;
+  const target = anchor === "about" || anchor === "delivery" ? document.getElementById(anchor) : null;
+  if (target && !target.hidden) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+  else window.scrollTo({ top: 0, behavior: wasHidden ? "auto" : "smooth" });
+}
+
+let lastScrolledAnchor = "";
 function renderRoute() {
   const raw = String(location.hash || "").replace(/^#/, "");
   const parts = raw.split("/");
   if (parts[0] === "category" && parts[1]) {
+    lastScrolledAnchor = "";
     renderCategoryPage(decodeURIComponent(parts[1]));
     return;
   }
   if (parts[0] === "product" && parts[1]) {
+    lastScrolledAnchor = "";
     showHome();
     openProductModal(decodeURIComponent(parts[1]));
     return;
   }
   if (parts[0] === "bundle" && parts[1]) {
+    lastScrolledAnchor = "";
     showHome();
     openBundleModal(decodeURIComponent(parts[1]));
+    return;
+  }
+  if (raw === "reviews" || raw === "about" || raw === "delivery") {
+    lastScrolledAnchor = "";
+    showReviewsPage(raw);
     return;
   }
   catSearchCat = "";
@@ -4662,8 +5117,13 @@ function renderRoute() {
   if ($("#productModal").classList.contains("on")) closeModalEl("productModal");
   if ($("#bundleModal").classList.contains("on")) closeModalEl("bundleModal");
   if (raw && document.getElementById(raw)) {
-    const el = document.getElementById(raw);
-    setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
+    if (raw !== lastScrolledAnchor) {
+      lastScrolledAnchor = raw;
+      const el = document.getElementById(raw);
+      setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
+    }
+  } else {
+    lastScrolledAnchor = "";
   }
 }
 
@@ -4710,6 +5170,9 @@ function renderCategoryPage(id) {
   const view = $("#categoryView");
   if (!cat) { location.hash = "#home"; return; }
   $("#homeView").hidden = true;
+  const rvHide = $("#reviewsView");
+  if (rvHide) rvHide.hidden = true;
+  reviewsAnchorShown = null;
   view.hidden = false;
   const sameCat = catSearchCat === cat.id;
   if (!sameCat) { catSearchCat = cat.id; catSearchQuery = ""; }
@@ -4786,6 +5249,7 @@ function openProductModal(id) {
           <button class="pm-thumb ${i === 0 ? "on" : ""}" type="button" data-pm-thumb="${esc(src)}" aria-label="Image ${i + 1}">
             <img src="${esc(imgSrc(src))}" alt="" onerror="this.src='${FALLBACK_PRODUCT}'" />
           </button>`).join("")}</div>` : ""}
+        ${videoBlockHtml(product)}
       </div>
       <div class="pm-info">
         <span class="pm-cat">${esc(categoryName(cat))}</span>
@@ -4900,6 +5364,83 @@ function lbToggleZoom(event) {
   } else {
     stage.scrollTop = 0; stage.scrollLeft = 0;
   }
+}
+
+/* ---- product video (YouTube, Vimeo, TikTok, Instagram, Facebook or a direct mp4 link) ---- */
+function parseVideo(raw) {
+  const url = String(raw || "").trim();
+  if (!/^https?:\/\//i.test(url)) return null;
+  let m;
+  if ((m = url.match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/i))) {
+    return { type: "iframe", src: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&playsinline=1`, thumb: `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`, vertical: /\/shorts\//i.test(url) };
+  }
+  if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/i))) {
+    return { type: "iframe", src: `https://player.vimeo.com/video/${m[1]}?autoplay=1`, thumb: "", vertical: false };
+  }
+  if ((m = url.match(/tiktok\.com\/(?:@[^/]+\/)?video\/(\d+)/i))) {
+    return { type: "iframe", src: `https://www.tiktok.com/embed/v2/${m[1]}`, thumb: "", vertical: true };
+  }
+  if ((m = url.match(/instagram\.com\/(reel|reels|p|tv)\/([\w-]+)/i))) {
+    const kind = m[1].toLowerCase() === "reels" ? "reel" : m[1].toLowerCase();
+    return { type: "iframe", src: `https://www.instagram.com/${kind}/${m[2]}/embed`, thumb: "", vertical: true };
+  }
+  if (/facebook\.com|fb\.watch/i.test(url)) {
+    return { type: "iframe", src: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&autoplay=true`, thumb: "", vertical: false };
+  }
+  if (/\.(mp4|webm|ogg|mov|m4v)(?:[?#]|$)/i.test(url)) return { type: "video", src: url, thumb: "", vertical: false };
+  return { type: "link", src: url, thumb: "", vertical: false };
+}
+
+function videoBlockHtml(product) {
+  const v = parseVideo(product && product.video);
+  if (!v) return "";
+  return `
+        <div class="pm-video" id="pmVideo" data-vtype="${v.type}" data-vsrc="${esc(v.src)}" data-vvert="${v.vertical ? 1 : 0}">
+          <button class="pm-video__btn ${v.thumb ? "has-thumb" : ""}" type="button" data-pm-video ${v.thumb ? `style="background-image:url('${esc(v.thumb)}')"` : ""}>
+            <span class="pm-video__play" aria-hidden="true">▶</span>
+            <span class="pm-video__label">${esc(t("product.watchVideo"))}</span>
+          </button>
+          <div class="pm-video__box" id="pmVideoBox" hidden></div>
+        </div>`;
+}
+
+function pmStopVideo() {
+  const box = $("#pmVideoBox");
+  if (box) { box.innerHTML = ""; box.hidden = true; }
+  const label = $("#pmVideo .pm-video__label");
+  if (label) label.textContent = t("product.watchVideo");
+}
+
+function pmToggleVideo() {
+  const root = $("#pmVideo");
+  const box = $("#pmVideoBox");
+  if (!root || !box) return;
+  const type = root.dataset.vtype;
+  const src = root.dataset.vsrc;
+  if (type === "link") { window.open(src, "_blank", "noopener,noreferrer"); return; }
+  if (!box.hidden) { pmStopVideo(); return; }
+  box.className = "pm-video__box" + (root.dataset.vvert === "1" ? " is-vertical" : "");
+  if (type === "video") {
+    const vid = document.createElement("video");
+    vid.src = src;
+    vid.controls = true;
+    vid.autoplay = true;
+    vid.playsInline = true;
+    vid.setAttribute("playsinline", "");
+    box.appendChild(vid);
+  } else {
+    const frame = document.createElement("iframe");
+    frame.src = src;
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.title = "Video";
+    box.appendChild(frame);
+  }
+  box.hidden = false;
+  const label = root.querySelector(".pm-video__label");
+  if (label) label.textContent = t("product.hideVideo");
+  setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "nearest" }), 120);
 }
 
 function pmInitDesc() {
@@ -5173,8 +5714,113 @@ function setDeliveryMethod(method) {
   renderDeliveryOptions();
 }
 
+/* ---- design pictures (custom-design products): uploads from the device + image links, max 7 ---- */
+const DESIGN_MAX_IMAGES = 7;
+let designImgs = {};
+let designUploading = 0;
+
+function designEl(attr, id) {
+  return Array.from(document.querySelectorAll(`#checkoutForm [data-design-${attr}]`)).find((el) => el.getAttribute(`data-design-${attr}`) === id) || null;
+}
+
+function designLinkList(el) {
+  const raw = (el ? el.value : "").split(/[\s,،]+/).map((x) => x.trim()).filter(Boolean);
+  const valid = [];
+  const bad = [];
+  raw.forEach((u) => { (/^https?:\/\/\S+$/i.test(u) ? valid : bad).push(u); });
+  return { valid: Array.from(new Set(valid)), bad };
+}
+
+function designCountUpdate(id) {
+  const n = (designImgs[id] || []).length + designLinkList(designEl("links", id)).valid.length;
+  const c = designEl("count", id);
+  if (c) { c.textContent = `${n} / ${DESIGN_MAX_IMAGES}`; c.classList.toggle("bad", n > DESIGN_MAX_IMAGES); }
+}
+
+function renderDesignThumbs(id) {
+  const box = designEl("thumbs", id);
+  if (box) {
+    box.innerHTML = (designImgs[id] || []).map((src, i) => `
+      <span class="dz-thumb"><img src="${esc(src)}" alt="" /><button type="button" data-design-rm="${esc(id)}|${i}" aria-label="×">×</button></span>`).join("");
+  }
+  designCountUpdate(id);
+}
+
+async function uploadDesignImage(file) {
+  if (!file || !String(file.type || "").startsWith("image/")) throw new Error(t("checkout.errImgType"));
+  if (file.size > 30 * 1024 * 1024) throw new Error(t("checkout.errImgBig"));
+  if (isCloudinaryConfigured() && !cloudinaryBroken) {
+    try {
+      const blob = await compressImage(file, 1100, 0.78);
+      const form = new FormData();
+      form.append("file", blob, "design.jpg");
+      form.append("upload_preset", CLOUDINARY_CONFIG.uploadPreset);
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/image/upload`, { method: "POST", body: form });
+      const data = await res.json();
+      if (res.ok && data.secure_url) return data.secure_url;
+      cloudinaryBroken = true;
+    } catch (err) {
+      cloudinaryBroken = true;
+    }
+  }
+  // no Cloudinary: keep a small copy inside the order itself
+  const steps = [[800, 0.62], [620, 0.5], [480, 0.45]];
+  for (let i = 0; i < steps.length; i += 1) {
+    const blob = await compressImage(file, steps[i][0], steps[i][1]);
+    const dataUrl = await blobToDataUrl(blob);
+    if (dataUrl.length <= 260000) return dataUrl;
+  }
+  throw new Error(t("checkout.errImgBig"));
+}
+
+async function addDesignFiles(id, files) {
+  const list = designImgs[id] = designImgs[id] || [];
+  const pics = files.filter((f) => String(f.type || "").startsWith("image/"));
+  if (!pics.length) { checkoutError(t("checkout.errImgType")); return; }
+  const room = DESIGN_MAX_IMAGES - list.length - designLinkList(designEl("links", id)).valid.length;
+  if (room <= 0) { checkoutError(t("checkout.errImgCount")); return; }
+  if (pics.length > room) checkoutError(t("checkout.errImgCount"));
+  const count = designEl("count", id);
+  designUploading += 1;
+  if (count) count.classList.add("busy");
+  for (const file of pics.slice(0, room)) {
+    try {
+      list.push(await uploadDesignImage(file));
+      renderDesignThumbs(id);
+    } catch (err) {
+      checkoutError(err.message || t("checkout.errImgBig"));
+    }
+  }
+  designUploading -= 1;
+  if (count) count.classList.remove("busy");
+  designCountUpdate(id);
+}
+
+document.addEventListener("change", (event) => {
+  const input = event.target;
+  if (!input || !input.getAttribute || input.getAttribute("data-design-files") === null) return;
+  const files = Array.from(input.files || []);
+  const id = input.getAttribute("data-design-files");
+  input.value = "";
+  addDesignFiles(id, files);
+});
+document.addEventListener("input", (event) => {
+  const el = event.target;
+  if (el && el.getAttribute && el.getAttribute("data-design-links") !== null) designCountUpdate(el.getAttribute("data-design-links"));
+});
+document.addEventListener("click", (event) => {
+  const btn = event.target.closest && event.target.closest("[data-design-rm]");
+  if (!btn) return;
+  const parts = btn.getAttribute("data-design-rm").split("|");
+  const idx = Number(parts.pop());
+  const id = parts.join("|");
+  if (designImgs[id]) { designImgs[id].splice(idx, 1); renderDesignThumbs(id); }
+});
+
 function openCheckout() {
   if (!cartLines().length) { toast(t("checkout.errEmpty"), true); return; }
+  designImgs = {};
+  designUploading = 0;
   coDeliveryMethod = "home";
   checkoutOpenedAt = Date.now();
   checkoutBusy = false;
@@ -5218,9 +5864,17 @@ function openCheckout() {
           </div>
         </div>
         ${lines.filter((line) => line.kind === "product" && line.product.custom).map((line) => `
-        <div class="field">
+        <div class="field design-field">
           <label>🎨 ${esc(t("checkout.design"))} — ${esc(line.name)} *</label>
           <textarea class="input" data-design-id="${esc(line.product.id)}" data-design-name="${esc(line.name)}" rows="3" maxlength="500" placeholder="${esc(t("checkout.designPh"))}"></textarea>
+          <div class="dz">
+            <label class="dz-btn" for="dzFile_${esc(line.product.id)}">📷 ${esc(t("checkout.designUpload"))}</label>
+            <input class="dz-file" type="file" id="dzFile_${esc(line.product.id)}" accept="image/*" multiple data-design-files="${esc(line.product.id)}" />
+            <span class="dz-count" data-design-count="${esc(line.product.id)}">0 / ${DESIGN_MAX_IMAGES}</span>
+          </div>
+          <div class="dz-thumbs" data-design-thumbs="${esc(line.product.id)}"></div>
+          <textarea class="input dz-links" data-design-links="${esc(line.product.id)}" rows="2" placeholder="${esc(t("checkout.designLinks"))}"></textarea>
+          <small class="dz-hint">${esc(t("checkout.designMax"))}</small>
         </div>`).join("")}
         <div class="field">
           <label>${esc(t("checkout.delivery"))} *</label>
@@ -5284,6 +5938,12 @@ function buildOrderText(order) {
   order.items.forEach((it) => {
     lines.push(`• ${it.qty} × ${it.name} - ${(it.price * it.qty).toLocaleString("en-US")} دج`);
     if (it.design) lines.push(`   🎨 التصميم المطلوب: ${it.design}`);
+    if (it.images && it.images.length) {
+      const urls = it.images.filter((u) => /^https?:/i.test(u));
+      if (urls.length) lines.push(`   🖼 صور التصميم:\n${urls.map((u) => `   ${u}`).join("\n")}`);
+      const own = it.images.length - urls.length;
+      if (own) lines.push(`   🖼 صور مرفوعة من الجهاز: ${own} (تظهر في لوحة الإدارة)`);
+    }
   });
   lines.push("");
   lines.push(`المجموع الفرعي: ${Number(order.subtotal || 0).toLocaleString("en-US")} دج`);
@@ -5312,6 +5972,16 @@ async function submitCheckout(event) {
     if (text.length < 3) { if (!missingDesign) missingDesign = el.dataset.designName || ""; return; }
     designs[el.dataset.designId] = text.slice(0, 500);
   });
+  const designPics = {};
+  let imgError = "";
+  document.querySelectorAll("#checkoutForm [data-design-id]").forEach((el) => {
+    const id = el.dataset.designId;
+    const links = designLinkList(designEl("links", id));
+    const uploaded = designImgs[id] || [];
+    if (links.bad.length && !imgError) imgError = t("checkout.errImgLink");
+    if (uploaded.length + links.valid.length > DESIGN_MAX_IMAGES && !imgError) imgError = t("checkout.errImgCount");
+    designPics[id] = uploaded.concat(links.valid).slice(0, DESIGN_MAX_IMAGES);
+  });
   const phoneDigits = phoneRaw.replace(/\D/g, "");
 
   if (name.length < 3) return checkoutError(t("checkout.errName"));
@@ -5320,6 +5990,8 @@ async function submitCheckout(event) {
   if (!commune) return checkoutError(t("checkout.errCommune"));
   if (address.length < 5) return checkoutError(t("checkout.errAddress"));
   if (missingDesign) return checkoutError(t("checkout.errDesign", { name: missingDesign }));
+  if (designUploading) return checkoutError(t("checkout.uploading"));
+  if (imgError) return checkoutError(imgError);
 
   // Silent anti-spam: hidden field + human fill time + duplicate guard.
   const honey = $("#coWebsite");
@@ -5385,7 +6057,8 @@ async function submitCheckout(event) {
           price: line.unitPrice,
           qty: line.qty,
           image: productImage(line.product),
-          ...(designs[line.product.id] ? { design: designs[line.product.id] } : {})
+          ...(designs[line.product.id] ? { design: designs[line.product.id] } : {}),
+          ...(designs[line.product.id] && (designPics[line.product.id] || []).length ? { images: designPics[line.product.id] } : {})
         }),
     subtotal,
     deliveryFee: delivery.fee,
@@ -5701,18 +6374,19 @@ function signOutAdmin() {
 
 function switchAdminSection(section, force) {
   if (!force && adminSection === section) {
-    if (section === "settings") fillSettingsForm();
+    if (section === "settings" || section === "info") fillSettingsForm();
     return;
   }
   adminSection = section;
   $$("#aTabs button").forEach((b) => b.classList.toggle("on", b.dataset.sec === section));
   $$(".a-sec").forEach((s) => s.classList.toggle("on", s.id === `a-sec-${section}`));
-  if (section === "settings") fillSettingsForm();
+  if (section === "settings" || section === "info") fillSettingsForm();
   if (section === "products") renderAdminProducts();
   if (section === "bundles") renderAdminBundles();
   if (section === "categories") renderAdminCategories();
   if (section === "reviews") renderAdminReviews();
   if (section === "orders" || section === "custom") renderAdminOrders();
+  if (section === "orderlog") renderOrderLog();
   if (section === "dash") renderAdminDashboard();
 }
 
@@ -5735,6 +6409,7 @@ function renderAdminAll() {
   renderAdminCategories();
   renderAdminReviews();
   renderAdminOrders();
+  renderOrderLog();
 }
 
 function renderAdminDashboard() {
@@ -5826,6 +6501,7 @@ function openProductEditor(id) {
   $("#aPId").value = p ? p.id : "";
   $("#aPName").value = p ? p.name : "";
   $("#aPDesc").value = p ? (p.description || "") : "";
+  $("#aPVideo").value = p ? (p.video || "") : "";
   $("#aPPrice").value = p ? p.price : "";
   $("#aPStock").value = p ? p.stock : "";
   const sale = p ? productSalePrice(p) : 0;
@@ -5896,11 +6572,17 @@ function saveProductForm(event) {
     toast("سعر الخصم يجب أن يكون أقل من السعر.", true);
     return;
   }
+  const videoUrl = $("#aPVideo").value.trim();
+  if (videoUrl && !/^https?:\/\//i.test(videoUrl)) {
+    toast("رابط الفيديو يجب أن يبدأ بـ https://", true);
+    return;
+  }
   const existing = editingProductId ? getProduct(editingProductId) : null;
   const product = {
     id: existing ? existing.id : uid("p"),
     name,
     description: $("#aPDesc").value.trim().slice(0, 2000),
+    video: videoUrl.slice(0, 500),
     price,
     salePrice: hasDiscount ? salePrice : 0,
     stock,
@@ -6327,7 +7009,7 @@ function isCustomOrder(o) {
 
 const ORDER_VIEWS = {
   regular: { prefix: "", test: (o) => !isCustomOrder(o), empty: "لا توجد طلبات", badge: "#aTabBadgeOrders" },
-  custom: { prefix: "C", test: isCustomOrder, empty: "لا توجد طلبات حسب الطلب", badge: "#aTabBadgeCustom" }
+  custom: { prefix: "C", test: isCustomOrder, empty: "لا توجد طلبات تصميم", badge: "#aTabBadgeCustom" }
 };
 
 function orderViewFilter(kind) {
@@ -6388,6 +7070,17 @@ function fillOrderWilayas(kind, list) {
   sel.value = wilayas.includes(current) ? current : "";
 }
 
+function orderItemImagesHtml(it) {
+  const list = (it && it.images) || [];
+  if (!list.length) return "";
+  return `<div class="a-order-imgs">${list.map((src) => `<button type="button" class="a-order-img" data-open-img="${esc(src)}" title="فتح الصورة"><img src="${esc(src)}" alt="" loading="lazy" /></button>`).join("")}</div>`;
+}
+
+function openOrderImage(src) {
+  if (/^https?:/i.test(src)) { window.open(src, "_blank", "noopener,noreferrer"); return; }
+  fetch(src).then((r) => r.blob()).then((b) => window.open(URL.createObjectURL(b), "_blank")).catch(() => toast("تعذّر فتح الصورة.", true));
+}
+
 function orderBodyHtml(o) {
   const cancelled = o.status === "cancelled";
   const draft = Object.prototype.hasOwnProperty.call(orderNoteDrafts, o.id) ? orderNoteDrafts[o.id] : o.adminNote;
@@ -6413,7 +7106,7 @@ function orderBodyHtml(o) {
               <img src="${esc(it.image || FALLBACK_PRODUCT)}" alt="" onerror="this.src='${FALLBACK_PRODUCT}'" />
               <span class="a-grow">${esc(it.name)}</span>
               <b>${it.qty} × ${it.price.toLocaleString("en-US")} دج</b>
-            </div>${it.design ? `<p class="a-order-design">🎨 التصميم المطلوب: ${esc(it.design)}</p>` : ""}`).join("")}
+            </div>${it.design ? `<p class="a-order-design">🎨 التصميم المطلوب: ${esc(it.design)}</p>` : ""}${orderItemImagesHtml(it)}`).join("")}
         </div>
         <div class="a-order-totals">
           <span>المجموع الفرعي <b>${Number(o.subtotal || 0).toLocaleString("en-US")} دج</b></span>
@@ -6500,6 +7193,93 @@ function renderAdminOrders() {
   updateOrderTabBadges();
 }
 
+function orderLogCardHtml(o) {
+  return `
+      <details class="a-ocard cancelled" data-log-card="${esc(o.id)}">
+        <summary>
+          <span class="a-obadge" style="background:#8a8f98">محذوف</span>
+          <span class="a-oname">${esc(o.name)}</span>
+          <span class="a-ometa">${esc(o.code)} · حُذف ${esc(formatDate(o.deletedAt))}</span>
+          <i class="a-ochev" aria-hidden="true"></i>
+        </summary>
+        <div class="a-obody">
+          <div class="a-order-head">
+            <span class="a-order-code">${esc(o.code)}</span>
+            <span class="a-order-date">طُلب: ${esc(formatDate(o.createdAt))}</span>
+            <span class="a-tag off">حُذف: ${esc(formatDate(o.deletedAt))}</span>
+            <span class="a-tag warn">${esc(statusLabel(o.status))}</span>
+            ${o.restored ? `<span class="a-tag purple">تم إرجاع المخزون</span>` : ""}
+            <span class="a-order-total">${o.total.toLocaleString("en-US")} دج</span>
+          </div>
+          <div class="a-order-grid">
+            <div><span>الزبون</span><b>${esc(o.name)}</b><b><a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></b></div>
+            <div><span>الولاية / البلدية</span><b>${esc(o.wilaya)}</b><b>${esc(o.commune)}</b></div>
+            <div><span>العنوان</span><b>${esc(o.address)}</b></div>
+          </div>
+          <div class="a-order-items">
+            ${o.items.map((it) => `
+              <div class="a-order-item">
+                <img src="${esc(it.image || FALLBACK_PRODUCT)}" alt="" onerror="this.src='${FALLBACK_PRODUCT}'" />
+                <span class="a-grow">${esc(it.name)}</span>
+                <b>${it.qty} × ${it.price.toLocaleString("en-US")} دج</b>
+              </div>${it.design ? `<p class="a-order-design">🎨 التصميم المطلوب: ${esc(it.design)}</p>` : ""}${orderItemImagesHtml(it)}`).join("")}
+          </div>
+          <div class="a-order-totals">
+            <span>المجموع الفرعي <b>${Number(o.subtotal || 0).toLocaleString("en-US")} دج</b></span>
+            <span>التوصيل <b>${Number(o.deliveryFee || 0).toLocaleString("en-US")} دج</b></span>
+            <span class="a-order-grand">الإجمالي <b>${o.total.toLocaleString("en-US")} دج</b></span>
+          </div>
+          ${o.notes ? `<p class="a-order-note">ملاحظة الزبون: ${esc(o.notes)}</p>` : ""}
+          ${o.adminNote ? `<p class="a-order-note">ملاحظة داخلية: ${esc(o.adminNote)}</p>` : ""}
+          <div class="a-order-actions">
+            <button class="a-btn a-btn-ok a-btn-sm" type="button" data-restore-order="${esc(o.id)}">استرجاع الطلب</button>
+            <button class="a-btn a-btn-bad a-btn-sm" type="button" data-purge-order="${esc(o.id)}">حذف نهائي</button>
+          </div>
+        </div>
+      </details>`;
+}
+
+function renderOrderLog() {
+  const root = $("#aOrderLog");
+  if (!root) return;
+  const input = $("#aLogSearch");
+  const query = (input ? input.value : "").trim().toLowerCase();
+  const all = state.orderLog || [];
+  const list = all.filter((o) => orderMatchesQuery(o, query));
+  const count = $("#aLogCount");
+  if (count) count.textContent = all.length ? `${all.length} طلب محذوف` : "";
+  if (!list.length) {
+    root.innerHTML = `<div class="a-empty" style="border:1px solid var(--a-line);border-radius:16px;background:var(--a-card)"><b>${all.length ? "لا توجد نتائج مطابقة." : "السجل فارغ. أي طلب تحذفه سيظهر هنا."}</b></div>`;
+    return;
+  }
+  root.innerHTML = list.map(orderLogCardHtml).join("");
+}
+
+function restoreLoggedOrder(id) {
+  const order = (state.orderLog || []).find((o) => o.id === id);
+  if (!order) return;
+  const stockNote = order.restored && order.status !== "cancelled" ? " وسيُخصم من المخزون مجددًا." : "";
+  askConfirm("استرجاع هذا الطلب؟", `سيعود الطلب ${order.code} إلى قائمة الطلبات.${stockNote}`, () => {
+    restoreLoggedOrderRecord(order)
+      .then(() => toast("تم استرجاع الطلب."))
+      .catch((err) => toast(`تعذّر الاسترجاع: ${err.message}`, true));
+  });
+}
+
+function purgeLoggedOrder(id) {
+  const order = (state.orderLog || []).find((o) => o.id === id);
+  if (!order) return;
+  askConfirm("حذف نهائي؟", `سيُحذف الطلب ${order.code} من السجل نهائيًا ولا يمكن استرجاعه.`, () => {
+    purgeLoggedOrderRecord(order)
+      .then(() => toast("تم الحذف النهائي."))
+      .catch((err) => toast(`تعذّر الحذف: ${err.message}`, true));
+  });
+}
+
+document.addEventListener("input", (event) => {
+  if (event.target && event.target.id === "aLogSearch") renderOrderLog();
+});
+
 function saveOrderNote(id) {
   const order = state.orders.find((o) => o.id === id);
   if (!order) return;
@@ -6541,7 +7321,8 @@ function orderDetailsText(order) {
     "",
     ...order.items.flatMap((it) => [
       `${it.qty} × ${it.name} - ${(it.price * it.qty).toLocaleString("en-US")} دج`,
-      it.design ? `   التصميم المطلوب: ${it.design}` : ""
+      it.design ? `   التصميم المطلوب: ${it.design}` : "",
+      ...((it.images || []).filter((u) => /^https?:/i.test(u)).map((u) => `   صورة: ${u}`))
     ]),
     "",
     `المجموع الفرعي: ${Number(order.subtotal || 0).toLocaleString("en-US")} دج`,
@@ -6606,22 +7387,25 @@ function cancelOrder(id) {
 function deleteOrder(id) {
   const order = state.orders.find((o) => o.id === id);
   if (!order) return;
-  askConfirm("حذف هذا الطلب؟", `سيُحذف الطلب ${order.code} نهائيًا.${order.status !== "cancelled" ? " وسترجع قطعه إلى المخزون." : ""}`, () => {
+  askConfirm("حذف هذا الطلب؟", `سيُنقل الطلب ${order.code} إلى سجل الطلبات ويمكنك استرجاعه لاحقًا.${order.status !== "cancelled" ? " وسترجع قطعه إلى المخزون." : ""}`, () => {
     if (order.status !== "cancelled") restoreOrderStock(order);
     deleteOrderRecord(order)
-      .then(() => toast("تم حذف الطلب."))
+      .then((logged) => toast(logged === false ? "تم حذف الطلب (تعذّر حفظه في السجل بسبب قواعد قاعدة البيانات)." : "تم حذف الطلب وحفظه في سجل الطلبات."))
       .catch((err) => toast(`تعذّر الحذف: ${err.message}`, true));
   });
 }
 
 /* -------------------------------- settings -------------------------------- */
 function fillSettingsForm() {
-  if (!state.ready || !$("#aSettingsForm")) return;
+  if (!state.ready || !$("#aSettingsForm") || !$("#aInfoForm")) return;
   const s = state.settings;
   $("#aSWhatsapp").value = s.whatsapp || "";
   $("#aSInstagram").value = s.instagram || "";
   $("#aSEmail").value = s.email || "";
   $("#aSTagAr").value = s.taglineAr || "";
+  $("#aSFooterDesc").value = s.footerDescAr || "";
+  $("#aSAboutTitle").value = s.aboutTitleAr || "";
+  $("#aSAboutAr").value = s.aboutAr || "";
   $("#aSHeroAr").value = s.heroTitleAr || "";
   $("#aSHeroEn").value = s.heroTitleEn || "";
   $("#aSHeroLeadAr").value = s.heroLeadAr || "";
@@ -6632,8 +7416,7 @@ function fillSettingsForm() {
   $("#aSPolPayAr").value = s.paymentAr || "";
   $("#aSPolPrivAr").value = s.privacyAr || "";
   setHeroLang("ar");
-  const msg = $("#aSettingsMsg");
-  if (msg) msg.textContent = "";
+  ["#aSettingsMsg", "#aInfoMsg"].forEach((sel) => { const m = $(sel); if (m) m.textContent = ""; });
 }
 
 function setHeroLang(lang) {
@@ -6644,10 +7427,11 @@ function setHeroLang(lang) {
 
 function saveSettingsForm(event) {
   event.preventDefault();
+  const msgEl = $(event.target && event.target.id === "aInfoForm" ? "#aInfoMsg" : "#aSettingsMsg");
   const rawWhatsapp = $("#aSWhatsapp").value.trim();
   const digits = normalizePhone(rawWhatsapp);
   if (!digits || digits.length < 9) {
-    $("#aSettingsMsg").textContent = "رقم واتساب غير صحيح.";
+    msgEl.textContent = "رقم واتساب غير صحيح.";
     return;
   }
   const settings = {
@@ -6656,6 +7440,12 @@ function saveSettingsForm(event) {
     email: $("#aSEmail").value.trim(),
     taglineAr: $("#aSTagAr").value.trim(),
     taglineEn: $("#aSTagAr").value.trim(),
+    footerDescAr: $("#aSFooterDesc").value.trim(),
+    footerDescEn: $("#aSFooterDesc").value.trim(),
+    aboutTitleAr: $("#aSAboutTitle").value.trim(),
+    aboutTitleEn: $("#aSAboutTitle").value.trim(),
+    aboutAr: $("#aSAboutAr").value.trim(),
+    aboutEn: $("#aSAboutAr").value.trim(),
     heroTitleAr: $("#aSHeroAr").value.trim(),
     heroTitleEn: $("#aSHeroEn").value.trim(),
     heroLeadAr: $("#aSHeroLeadAr").value.trim(),
@@ -6672,10 +7462,10 @@ function saveSettingsForm(event) {
     privacyEn: $("#aSPolPrivAr").value.trim()
   };
   saveSettingsRecord(settings).then(() => {
-    $("#aSettingsMsg").textContent = "تم الحفظ.";
-    toast("تم حفظ الإعدادات.");
+    msgEl.textContent = "تم الحفظ.";
+    toast("تم الحفظ.");
   }).catch((err) => {
-    $("#aSettingsMsg").textContent = `تعذّر الحفظ: ${err.message}`;
+    msgEl.textContent = `تعذّر الحفظ: ${err.message}`;
   });
 }
 
@@ -6802,6 +7592,7 @@ function bindEvents() {
     if (remove) { removeCartLine(remove.getAttribute("data-cart-remove")); return; }
 
     if (target.closest("[data-pm-zoom]")) { openLightbox(); return; }
+    if (target.closest("[data-pm-video]")) { pmToggleVideo(); return; }
     if (target.closest("[data-lb-close]")) { closeLightbox(); return; }
     const lbNavBtn = target.closest("[data-lb-nav]");
     if (lbNavBtn) { lbNav(lbNavBtn.getAttribute("data-lb-nav")); return; }
@@ -6965,6 +7756,12 @@ function bindEvents() {
 
     const cancelOrderBtn = target.closest("[data-cancel-order]");
     if (cancelOrderBtn) { cancelOrder(cancelOrderBtn.getAttribute("data-cancel-order")); return; }
+    const openImgBtn = target.closest("[data-open-img]");
+    if (openImgBtn) { openOrderImage(openImgBtn.getAttribute("data-open-img")); return; }
+    const restoreLogBtn = target.closest("[data-restore-order]");
+    if (restoreLogBtn) { restoreLoggedOrder(restoreLogBtn.getAttribute("data-restore-order")); return; }
+    const purgeLogBtn = target.closest("[data-purge-order]");
+    if (purgeLogBtn) { purgeLoggedOrder(purgeLogBtn.getAttribute("data-purge-order")); return; }
     const deleteOrderBtn = target.closest("[data-delete-order]");
     if (deleteOrderBtn) { deleteOrder(deleteOrderBtn.getAttribute("data-delete-order")); return; }
     const copyOrderBtn = target.closest("[data-copy-order]");
@@ -6991,7 +7788,7 @@ function bindEvents() {
     else if (form.id === "aCategoryForm") saveCategoryForm(event);
     else if (form.id === "aReviewForm") saveReviewForm(event);
     else if (form.id === "aBundleForm") saveBundleForm(event);
-    else if (form.id === "aSettingsForm") saveSettingsForm(event);
+    else if (form.id === "aSettingsForm" || form.id === "aInfoForm") saveSettingsForm(event);
     else if (form.id === "aPassForm") changeAdminPassword(event);
   });
 
@@ -7206,8 +8003,29 @@ boot().catch((err) => {
       help=document.getElementById('waHelp'),
       themeBtn=document.getElementById('themeBtn');
 
+  var cat=document.getElementById('waCat');
   var lastY=window.scrollY||document.documentElement.scrollTop||0;
   var helpTimer=null,helpCooldown=0;
+  var catCooldown=0, catPeekTimer=null;
+
+  function playCat(mode){
+    if(!cat || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if(cat.classList.contains('is-enter') || cat.classList.contains('is-peek')) return;
+    if(dock && dock.classList.contains('has-help')) return;
+    cat.classList.remove('is-enter','is-peek');
+    // force reflow so animation can restart
+    void cat.offsetWidth;
+    cat.classList.add(mode);
+    clearTimeout(catPeekTimer);
+    catPeekTimer=setTimeout(function(){ cat.classList.remove('is-enter','is-peek'); }, mode==='is-enter' ? 5200 : 3000);
+  }
+
+  function maybeCatPeek(){
+    if(!cat || Date.now() < catCooldown) return;
+    if(window.scrollY < 260) return;
+    catCooldown = Date.now() + 9000;
+    playCat('is-peek');
+  }
 
   function setHelp(on){
     if(help)help.classList.toggle('show',on);
@@ -7230,6 +8048,7 @@ boot().catch((err) => {
       if(y<=120||y>lastY+6){
         dock.classList.remove('is-hidden');
         if(y>420)showHelp();
+        if(y>lastY+18) maybeCatPeek();
       }else if(y<lastY-6){
         dock.classList.add('is-hidden');
         setHelp(false);
@@ -7237,6 +8056,9 @@ boot().catch((err) => {
     }
     lastY=y;
   }
+
+  // First appearance after page settles
+  setTimeout(function(){ playCat('is-enter'); }, 900);
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   if(toTop)toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
   if(help)help.addEventListener('click',function(){
