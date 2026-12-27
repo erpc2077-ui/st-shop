@@ -684,7 +684,22 @@ body.admin-mode .preloader{display:none}
 .wa-help::before{height:16px;background:var(--ink);clip-path:polygon(2% 0,100% 5%,47% 100%)}
 .wa-help::after{height:19px;background:var(--bub);clip-path:polygon(9% 3%,93% 9%,50% 76%)}
 html[dir="rtl"] .wa-help.show,
-html:not([dir="rtl"]) .wa-help.show{opacity:1;visibility:visible;transform:translateY(0) scale(1) rotate(-3deg)}
+html:not([dir="rtl"]) .wa-help.show{
+  opacity:1;visibility:visible;
+  transform:translateY(0) scale(1) rotate(-3deg);
+  animation:waHelpIntro 4.2s cubic-bezier(.22,1,.36,1) .6s both,
+            waHelpCycle 5s cubic-bezier(.22,1,.36,1) 4.8s infinite;
+}
+@keyframes waHelpIntro{
+  0%,6%{transform:translateY(0) scale(1) rotate(-3deg)}
+  19%,88%{transform:translateY(-70px) scale(1) rotate(-3deg)}
+  100%{transform:translateY(0) scale(1) rotate(-3deg)}
+}
+@keyframes waHelpCycle{
+  0%,8%{transform:translateY(0) scale(1) rotate(-3deg)}
+  14%,40%{transform:translateY(-70px) scale(1) rotate(-3deg)}
+  55%,100%{transform:translateY(0) scale(1) rotate(-3deg)}
+}
 .dock.is-hidden .wa-help{opacity:0;visibility:hidden}
 .dock-wa:hover .wa-help.show{opacity:0}
 .wa-help.show:hover{--bub:var(--pink);transform:translateY(0) scale(1) rotate(-3deg) translate(-1px,-1px)}
@@ -1336,6 +1351,8 @@ html[data-theme="dark"] .cat-hero{background:var(--pink)}
 .total-row b,.checkout-line b,.checkout-line--total b{
   white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word
 }
+/* scroll animation for the product, bundle and category cards (needs html.cf-on) */
+.cf-on #latestGrid,.cf-on #bundleGrid,.cf-on #catList,.cf-on #catGrid{position:relative}
 </style>
 <style>
 /* =============================================================================
@@ -2362,7 +2379,7 @@ body.admin-mode{overflow:hidden;background:#faf5ec;color:#1d1b16}
           </div>
         </div>
       </div>
-<a class="wa-help" id="waHelp" href="#" target="_blank" rel="noopener" data-wa-general>
+      <a class="wa-help" id="waHelp" href="#" target="_blank" rel="noopener" data-wa-general>
         <span data-i18n="help.bubble">تحتاج مساعدة؟</span>
       </a>
       <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" data-wa-general>
@@ -8192,6 +8209,73 @@ boot().catch((err) => {
       setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
     });
   }
+})();
+</script>
+
+<script id="cards-scroll-fx">
+/* gentle scroll animation for the product, bundle and category cards. Nothing else on the page is touched. */
+(function () {
+  "use strict";
+  var mq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!window.requestAnimationFrame || (mq && mq.matches)) return;
+  var root = document.documentElement;
+  var home = document.getElementById("homeView");
+  var catView = document.getElementById("categoryView");
+  var groups = [["#latestGrid", ".p-card"], ["#bundleGrid", ".b-card"], ["#catList", ".cat-banner"], ["#catGrid", ".p-card"]];
+  var vh = window.innerHeight, ticking = false, dead = false;
+  root.classList.add("cf-on");
+
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function cards() {
+    var out = [];
+    groups.forEach(function (g) {
+      var box = document.querySelector(g[0]);
+      if (box) out.push([box, Array.prototype.slice.call(box.querySelectorAll(g[1]))]);
+    });
+    return out;
+  }
+
+  function clear() {
+    cards().forEach(function (pair) {
+      pair[1].forEach(function (el) { el.style.translate = ""; el.style.scale = ""; el.style.opacity = ""; });
+    });
+  }
+
+  function fail() { dead = true; root.classList.remove("cf-on"); clear(); }
+
+  function update() {
+    ticking = false;
+    if (dead || ((home && home.hidden) && (catView && catView.hidden))) return;
+    try {
+      vh = window.innerHeight;
+      cards().forEach(function (pair) {
+        var top0 = pair[0].getBoundingClientRect().top;
+        pair[1].forEach(function (el, i) {
+          var top = top0 + el.offsetTop;
+          var q = clamp((vh * 0.96 - top - (i % 4) * vh * 0.035) / (vh * 0.3), 0, 1);
+          var e = easeOut(q);
+          el.style.translate = "0 " + ((1 - e) * 46).toFixed(1) + "px";
+          el.style.scale = (0.94 + 0.06 * e).toFixed(3);
+          el.style.opacity = clamp(q * 2, 0, 1).toFixed(2);
+        });
+      });
+    } catch (err) { fail(); }
+  }
+
+  function tick() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+
+  window.addEventListener("scroll", tick, { passive: true });
+  window.addEventListener("resize", tick);
+  window.addEventListener("load", tick);
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(tick);
+    groups.forEach(function (g) { var box = document.querySelector(g[0]); if (box) mo.observe(box, { childList: true }); });
+    if (home) mo.observe(home, { attributes: true, attributeFilter: ["hidden"] });
+    if (catView) mo.observe(catView, { attributes: true, attributeFilter: ["hidden"], childList: true, subtree: true });
+  }
+  tick();
 })();
 </script>
 </body>
